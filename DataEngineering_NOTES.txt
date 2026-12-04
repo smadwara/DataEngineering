@@ -15,7 +15,7 @@ Variety - format of data i.e. Structured, Semi-Structured, Unstructured
 
 Structured
 ----------
-RDBMS (Relational Database Management System) - Database Tables - Ex: Employees table in MySql Database
+RDBMS (Relational Database Management System) - Database Tables - Ex: Employees table in MySQL Database
 		
 Semi-Structured
 ---------------
@@ -237,7 +237,7 @@ Apache Spark is a general purpose, in-memory & compute engine.
 
 General Purpose -> In Hadoop we need to know different components to work with different requirements i.e. Hive for querying, Sqoop for Ingestion, pig for scripting but here Apache Spark is enough to work with different requirements. 
 					
-In-Memory -> Process the data/keeps the date in memory, bcz of this it is 10x-100x faster than MapReduce
+In-Memory -> Process the data/keeps the date in memory, because of this it is 10x-100x faster than MapReduce
 
 Compute Engine -> requires any storage and resource manager to work with
 
@@ -297,7 +297,7 @@ We can do analytical processing even on database, but to store the huge amount o
 
 The moment we run complex queries on our database with an intent to do some analysis then day to day transactions will become slow and existing users will be affected.
 
-Bcz of this reason we take data from database and migrate it to date warehouse to do analytical processing and also we can store the data in DWH coming from multiple data sources i.e. database.
+because of this reason we take data from database and migrate it to date warehouse to do analytical processing and also we can store the data in DWH coming from multiple data sources i.e. database.
 
 Structured data and follows "Schema on Write".
 
@@ -477,7 +477,7 @@ ADLS Gen2 - data Storage
 
 Azure Databricks - data Processing
 
-pyspark - data Processing
+PySpark - data Processing
 
 Azure synapse - data Processing
 
@@ -1279,13 +1279,13 @@ MapReduce
 
 MapReduce is used to process huge amount of data. It does not make sense to use MapReduce to process small amount of data. Because in terms of coordinating the work for Mappers and Reducers itself will take lot of time. So don't use MapReduce programming paradigm for small data. 
 
-MapReduce conceptually very important, but practically it has zero importance bcz its very difficult to write the code.
+MapReduce conceptually very important, but practically it has zero importance because its very difficult to write the code.
 
-Map phase --> this gives us parallelism bcz Mappers will be running on different Machines
+Map phase --> this gives us parallelism because Mappers will be running on different Machines
 
 Reduce phase --> this is for aggregation of Mapper results
 
-Always try to do more work at Mapper end and minimum work at Reducer end. Shift your computation from Reducer to Mappers bcz mappers works on multiples machines so that can optimise the things.
+Always try to do more work at Mapper end and minimum work at Reducer end. Shift your computation from Reducer to Mappers because mappers works on multiples machines so that can optimise the things.
 
 Scenario:
 --------
@@ -1367,7 +1367,7 @@ So 5 Mappers are able to complete the work in few mins (3 min) and 1 reducer is 
 
 *** Beyond this we are unable to optimise more by giving more computation to Mappers as we need to do aggregations which can by done Reducers only ***
 
-In such case, if we have 5 Mappers (3 min) and 2 Reducers (2.5 min) we can finish works in 5.5 mins because of parallelism in Reducers also. Whenever we feel there is a bottleneck/overburdened bcz of 1 Reducer we can have more reducers. But more parallelism should be done at Mapper end but not at Reducers end.
+In such case, if we have 5 Mappers (3 min) and 2 Reducers (2.5 min) we can finish works in 5.5 mins because of parallelism in Reducers also. Whenever we feel there is a bottleneck/overburdened because of 1 Reducer we can have more reducers. But more parallelism should be done at Mapper end but not at Reducers end.
 
 When should we consider to reduce the number of Reducers to 0
 -------------------------------------------------------------
@@ -1424,7 +1424,7 @@ Hash Function is consistent...
 explanation for consistent
 --------------------------
 
-if we have, same key should always go to same reducer (i.e. consistent) bcz if hello goes to different reducer we cant get the total count of hello
+if we have, same key should always go to same reducer (i.e. consistent) because if hello goes to different reducer we cant get the total count of hello
 (Hello,1) --> Assigned to Reducer1
 (hi,1) --> Assigned to Reducer2
 (hello,1) --> Assigned to Reducer1
@@ -1455,7 +1455,7 @@ Record Reader --> Map --> Partition, Shuffle, Sort --> reducer
 
 Record Reader --> To internally convert the lines to k, v pair
 
-Map -->  this gives us parallelism bcz Mappers will be running on different Machines
+Map -->  this gives us parallelism because Mappers will be running on different Machines
 
 Partition --> when we are having more than 1 reducer to determine which k, v pairs will go to which reducer (Happens on Mapper Machine)
 
@@ -1590,7 +1590,7 @@ Output from Mapper 1
 (12/12/2015,50)
 (12/12/2015,52)
 
-after the aggregation work i.e. combiner at Mapper end output from Mapper 1 (bcz here we have same keys i.e 12/12/2015)
+after the aggregation work i.e. combiner at Mapper end output from Mapper 1 (because here we have same keys i.e 12/12/2015)
 (12/12/2015,52)
 
 DN2-b2
@@ -1613,7 +1613,7 @@ Output from Mapper 3
 (12/13/2015,54)
 (12/13/2015,55)
 
-after the aggregation work i.e. combiner at Mapper end output from Mapper 3 (bcz here we have same keys i.e. 12/13/2015)
+after the aggregation work i.e. combiner at Mapper end output from Mapper 3 (because here we have same keys i.e. 12/13/2015)
 (12/13/2015,55)
 
 with the implementation of combiner logic, we will get to send less k, v pairs to Reducer which will results in optimized performance of MapReduce.
@@ -1743,7 +1743,7 @@ Distributed Computing Demo
 
 Record Reader --> takes the lines and internally it converts to key value pair
 
-Map --> this gives us parallelism bcz Mappers will be running on different machines (No.of Mappers = No.of blocks of data)
+Map --> this gives us parallelism because Mappers will be running on different machines (No.of Mappers = No.of blocks of data)
 
 combiner --> this will combine & aggregate the mappers output and improves parallelism and reduce the amount of data that we need to send to Reducer 
 
@@ -1893,7 +1893,7 @@ Challenges with MapReduce
 	
 4. Hive (Querying), Pig (Scripting Language for programming), Sqoop (Data Ingestion), HBase (NoSQL), Oozie (workflow scheduler) we need to learn a lot of tools or technologies.
 
-5. Map Reduce - We talk only about Map and Reduce, though our problem might not be bcz of Map and Reduce but we try to adjust and try to resolve those issues only using Map and Reduce. Example: Filter, map will work but reduce won't...
+5. Map Reduce - We talk only about Map and Reduce, though our problem might not be because of Map and Reduce but we try to adjust and try to resolve those issues only using Map and Reduce. Example: Filter, map will work but reduce won't...
 
 6. Interactive mode - There is no interactive mode like Linux commands. Instead we bundle the jar/code and run it on the cluster and we wont get the response for each command that we execute from the cluster.
 
@@ -1922,14 +1922,14 @@ Apache Spark is a general purpose, in-memory & compute engine.
 
 General Purpose -> In Hadoop we need to know different components to work with different requirements i.e. Hive for querying, Sqoop for Ingestion, pig for scripting but here Apache Spark is enough to work with different requirements. 
 					
-In-Memory -> Process the data/keeps the date in memory, bcz of this it is 10x-100x faster than MapReduce.
+In-Memory -> Process the data/keeps the date in memory, because of this it is 10x-100x faster than MapReduce.
 
 Compute Engine -> requires any storage and resource manager to work with.
 
 Scenario:-
 --------
 
-Let us consider we have MapReduce jobs MR-Job-1, MR-Job-2, MR-Job-3, MR-Job-4, MR-Job-5. In this case 10 DISK IO's are required bcz each MR job has to take the input data from HDFS Disk, do the processing and output will be written on the DISK HDFS. When we have a series of MR jobs it happens through DISK HDFS only. This read and write of Data from/to HDFS DISK take time Which will create delay in the performance.
+Let us consider we have MapReduce jobs MR-Job-1, MR-Job-2, MR-Job-3, MR-Job-4, MR-Job-5. In this case 10 DISK IO's are required because each MR job has to take the input data from HDFS Disk, do the processing and output will be written on the DISK HDFS. When we have a series of MR jobs it happens through DISK HDFS only. This read and write of Data from/to HDFS DISK take time Which will create delay in the performance.
 
 *** Best Scenario ****
 In Spark, Job1 output is not written back to HDFS DISK instead, Job1 output will be passed over to Job2 and this will happen in-memory and the last job output will be written back to HDFS DISK which will reduce the DISK IO's to 2. We will do all the calculations in-memory. 
@@ -2067,7 +2067,7 @@ RDD is Resilient with help of Immutability and Lineage */
 Why transformations are lazy?
 ----------------------------
 
-Materializing the RDD, i.e whenever we load the file1 from Datalake we will get some data into RDD1. As per concept RDD's are immutable.
+Materializing the RDD, i.e. whenever we load the file1 from Datalake we will get some data into RDD1. As per concept RDD's are immutable.
 
 rdd1 = Load file1 from Datalake (HDFS / Cloud Datalake) --> if we do this load, we will have content in RDD1 -> this we call as Materializing the RDD.
 
@@ -2096,7 +2096,7 @@ Spark is not lazy
 
 Let us consider we are having a file "file1" with 1 billion records and in this case whenever we load the file from HDFS, it will load 1 billion records to memory and then it will process 1 billion records row by row i.e. it will take 1 billion records as input and generate 1 billion records as output by adding a new field to all 1 billions by using map transformation. And by using filter transformation we would like to filter for an employee based on employee id and want to get 5 records and return on the screen. 
 
-The above procedure is a delayed bcz it needs to work with 1 billion records.
+The above procedure is a delayed because it needs to work with 1 billion records.
 
 
 rdd1 = Load file1 from Datalake (1 billion records)
@@ -2109,7 +2109,7 @@ Now Spark being lazy
 
 Every step will be added as a part of "Execution plan DAD". Only when we run collect then it will load the file from HDFS.
 
-Instead of map, it will filter first. It will save a lot of time bcz we need to add fields using map transformation only for 5 records.
+Instead of map, it will filter first. It will save a lot of time because we need to add fields using map transformation only for 5 records.
 
 Basically system will shuffle the transformations in order to get the required results by optimising the performance.
 
@@ -2118,7 +2118,7 @@ Basically system will shuffle the transformations in order to get the required r
 Word Count Example in Apache Spark
 ==================================
 
-Firstly we need to create a spark session, bcz it acts like an entry point for the spark cluster. If we want to execute anything on the spark cluster it should go through the spark session.
+Firstly we need to create a spark session, because it acts like an entry point for the spark cluster. If we want to execute anything on the spark cluster it should go through the spark session.
 
 Spark session is given from spark v2.0 before that we have spark context, SQL context, hive context
 
@@ -2160,9 +2160,9 @@ reduceByKey --> this transformation will take two rows at a time and then add ne
 
 Basically collect will execute the entire plan from starting and all processing will happen on the clusters. We will get the results to Driver Machine i.e. Gateway node.
 
-If we have 2Tb results, then it will lead to OOM error on Gateway node. Bcz the output data should fit in the memory of the machine. Machine will crash as we executed the code on Driver machine.
+If we have 2Tb results, then it will lead to OOM error on Gateway node. because the output data should fit in the memory of the machine. Machine will crash as we executed the code on Driver machine.
 
-So we need to write the output of the execution to HDFS in order to avoid the crashing of Driver Machine bcz of having huge data by using below command
+So we need to write the output of the execution to HDFS in order to avoid the crashing of Driver Machine because of having huge data by using below command
 
 #rdd4.saveAsTextFile("/user/itv028185/data/output") --> /user/itv028185/data/output folder should not exist
 
@@ -2170,7 +2170,7 @@ To verify the data in hdfs run below command
 
 #hadoop fs -ls data/output
 
-we will see files "_SUCCESS", "part-00000" and "part-00001" and there is no part-m/r bcz it is not Mapper or Reducer output
+we will see files "_SUCCESS", "part-00000" and "part-00001" and there is no part-m/r because it is not Mapper or Reducer output
 
 ***** https://m02.itversity.com:18080 --> This is the history server to verify the commands that we have executed *****
 
@@ -2330,7 +2330,7 @@ CLOSED,1
 PENDING_PAYMENT,1
 COMPLETED,1
 
-need to use map transformation bcz 1 input we need to 1 output
+need to use map transformation because 1 input we need to 1 output
 
 2. mappped_rdd = orders_rdd.map(lambda x: (x.split(",")[-1],1))
 
@@ -2680,13 +2680,13 @@ local aggregation
 			(hi,3)
 			
 			(hi,5)
-	global/final aggregation --> Here we are moving away from the concept of "Data Locality" bcz WN1 and WN3 data is moved to WN2
+	global/final aggregation --> Here we are moving away from the concept of "Data Locality" because WN1 and WN3 data is moved to WN2
 		  
 Now data should be shuffled, then only 'hi' should go to one machine. So that we get the final output.
 
 rdd2.reduceByKey() (when ever we do shuffling its a wide transformation and we are moving away from the concept of Data Locality)
 
-****** Our intent should be try to minimise wide transformations as they are heavy bcz it has to move the data from 2/3 machines to another machine and if data is big it takes time as data movement/shuffling takes time so it becomes a costly operation ******
+****** Our intent should be try to minimise wide transformations as they are heavy because it has to move the data from 2/3 machines to another machine and if data is big it takes time as data movement/shuffling takes time so it becomes a costly operation ******
 
 Before doing wide transformations try to bring your data to a stage where data is less.
 
@@ -2761,7 +2761,7 @@ when we use reduceByKey, which is a wide transformation. Shuffling will take pla
 Let us consider every machine is holding some key,value pairs data like below...
 wn1
 ("CLOSED",1) 							
-("PENDING",1) --> local aggregation --> ("CLOSED",2) --> bcz of the local aggregation "combiner" --> shuffling will be less 
+("PENDING",1) --> local aggregation --> ("CLOSED",2) --> because of the local aggregation "combiner" --> shuffling will be less 
 ("CLOSED",1)                            ("PENDING",1)
 
 wn2
@@ -2805,11 +2805,11 @@ so your rdd will have 8000 partitions
 If we reduceByKey in this case, as we have 1000 machines all these machines will work in parallel in order to aggregate the results for 9 unique order_status.
 machine 1,	machine 2,...machine 1000
 9 rows		9 rows		 9 rows(After local aggregation)
-we will get 9 rows bcz reduceByKey will do local aggregation and we have only 9 unique order_status
+we will get 9 rows because reduceByKey will do local aggregation and we have only 9 unique order_status
 
 After this to do final aggregation, all the "closed" will go to a single (machine-12)
 On machine-12, we will have 1000 rows of "closed" key, value pairs. By using "System Defined Hash Function" concept.
-This way we are shuffling very very less data, bcz we are aggregating the data locally to a stage where will have kb's of data.
+This way we are shuffling very very less data, because we are aggregating the data locally to a stage where will have kb's of data.
 
 1. After running sparkSession boiler plate code
 
@@ -2958,12 +2958,12 @@ The below is the issue, we need to bring all the keys in order dataset and custo
 
 			node1 		node2 		node3 		node4
 orders		p1,p2		p3,p4		p5,p6		p7,p8,p9(1012) ----- bigger dataset
-customers  	p1,p2(1012)										   ----- small dataset (Bcz 1 entry for 1 customer)
+customers  	p1,p2(1012)										   ----- small dataset (because 1 entry for 1 customer)
 									p9(1012) ----
 											     |--- Shuffled to get same customer_id on a single node
 									p2(1012) ----
 
-To overcome this issue we are trying to copy the entire customers dataset on all the nodes bcz the customers dataset is small. 
+To overcome this issue we are trying to copy the entire customers dataset on all the nodes because the customers dataset is small. 
 We may think this might be redundancy but the dataset is small i.e. in Kb's. We are broadcasting the copy of customers dataset on all the nodes.
 
 			node1 		  node2 		  node3 		  node4
@@ -3093,7 +3093,7 @@ After applying filter transformation, we are getting 1 mb of data.
 
 In this case, maintaining 8000 partitions is not ideal because the time taken to manage the tasks would become difficult.
 
-So we want to reduce the partitions, bcz instead of having multiple partitions with sparse data. But better to have lesser partitions with filled data.
+So we want to reduce the partitions, because instead of having multiple partitions with sparse data. But better to have lesser partitions with filled data.
 
 Example:- 80 partitions holding 100 Mb.
 
@@ -3116,7 +3116,7 @@ It will do complete reshuffling of data
 
 Let us consider we have 4 partitions, to make it 8 partitions we need to shuffle the data.
 
-Let us consider we have 40 partitions, you want to make it 10 partitions. It will do complete reshuffling of data, bcz it want to make sure that 10 partitions holding same amount of data.
+Let us consider we have 40 partitions, you want to make it 10 partitions. It will do complete reshuffling of data, because it want to make sure that 10 partitions holding same amount of data.
 
 Coalesce
 --------
@@ -3269,7 +3269,7 @@ RDD's do not consist of any schema (metadata). Column Name, Data type. Its just 
 
 In RDD's there is no structure / schema / metadata associated with it.
 
-Spark creators itself recommend not to use RDD/ avoid using code in RDD Whenever possible. Bcz it does not give you optimisation and easy to write the code, which we will get using Higher Level API's.
+Spark creators itself recommend not to use RDD/ avoid using code in RDD Whenever possible. because it does not give you optimisation and easy to write the code, which we will get using Higher Level API's.
 
 Lets consider that we have a table in a Database (orders). It contains 2 things.
 
@@ -3340,7 +3340,7 @@ Why Higher Level API's performance is better?
 
 Becuase whenever we create Dataframe OR Spark Table it is just like RDD + Schema (some extra information).
 
-Spark engine would have better idea how to optimise things bcz we are providing extra information i.e. metadata (How many columns and their datatypes and total columns) and data.
+Spark engine would have better idea how to optimise things because we are providing extra information i.e. metadata (How many columns and their datatypes and total columns) and data.
 
 
 
@@ -3394,7 +3394,7 @@ We call the below way of writing code as "Builder Pattern"
    
    It is not preffered to use "inferSchema" to infer the schema....
    
-   -> Bcz it might not infer correctly.
+   -> because it might not infer correctly.
    -> It puts some extra load on the system, which leads to performance issue. As spark has to scan the data in order to determine the datatypes.
    
    4.
@@ -3584,7 +3584,7 @@ By default, all the tables that we create get stored in the "Default" database u
 
 	spark.sql("describe extended/formatted itv028185_retail.orders").show()
 	
-	its a "managed table" and data is kept inside hfds://m02.itversity.com:9000/user/itv028185/warehouse/itv028185_retail.db/orders
+	its a "managed table" and data is kept inside "hfds://m02.itversity.com:9000/user/itv028185/warehouse/itv028185_retail.db/orders"
 	
 	Table consists of data (stored in above hdfs location) and metadata (stored in metastore)
 	
@@ -3604,7 +3604,7 @@ By default, all the tables that we create get stored in the "Default" database u
 	
 	hadoop fs -ls /user/itv028185/warehouse/itv028185_retail.db ==> you wont find any files
 	
-	In this case both metadata and data are dropped bcz this table is of type "Managed"
+	In this case both metadata and data are dropped because this table is of type "Managed"
 	
 
 Spark SQL - Managed vs External Tables
@@ -3635,13 +3635,13 @@ When do we need to use Managed and External Tables?
 --------------------------------------------------
 Managed Table
 -------------
-1) In case of Managed Table, you are the only owner of table and data. As you created the table and you loaded the data. We are multiple copies of data because the data was in HDFS and now we are loading into the table. Here we have complete control over the data and metadata.
+1) In case of Managed Table, you are the only owner of table and data. As you created the table and you loaded the data. We have multiple copies of data because the data was in HDFS and now we are loading into the table. Here we have complete control over the data and metadata.
 
 2) When we try to drop the Managed table you will loose both data and metadata as you are the owner of data.
 
 External Table
 --------------
-1) In case of External Table, the file is already present some where it might not be your file. So you only own the metadata but not the data. As data in that location can be use by many and you are one of the them. You are just creating structure on the top of the file.
+1) In case of External Table, the file is already present some where it might not be your file. So you only own the metadata but not the data. As data in that location can be used by many and you are one of the them. You are just creating structure on the top of the file.
 
 2) When we try to drop the external table, you will loose only the metadata. The data will be present in the location as we are not the owner of the data. And we cannot truncate the table also. 
 
@@ -3649,13 +3649,13 @@ Let us try inserting a row of data into the External table
 	#spark.sql("insert into itv028185_retail.orders_ext value(1111,'12-21-2024',2222,'CLOSED')")
 
 To see the inserted data in the data files
-	Go to terminal, 
+Go to terminal, 
 	#hadoop fs -ls /user/itv028185/warehouse/itv028185_retail.db  ==> No output tables/directories
-You didn't find the data in the database location because my data will be kept at the location i.e the path I mentioned while creating the External table.
+You didn't find the data in the database location because my data will be kept at the location i.e. the path I mentioned while creating the External table.
 	#hadoop fs -ls /public/trendytech/retail_db/orders
 Here, you will see a new part file got added containing the data that we have inserted. You can view the content of the file using cat command.
 
-This means we cannot changes to the existing file, a new file will get created when you insert a record.
+This means we cannot make changes to the existing file, a new file will get created when you insert a record.
 
 DML operations
 Insert - is working
@@ -3713,7 +3713,7 @@ Dataframe
 result = orders_df.groupBy("order_status").count()  
 result.show()
 
---> Here, count() acts like a transformation. Bcz the result of groupBy will have multiple keys and this count still give multiple keys. Bcz one entry for each key. On the count output also we can have parallelism i.e. the results are still present across the cluster.
+--> Here, count() acts like a transformation. because the result of groupBy will have multiple keys and this count still give multiple keys. because one entry for each key. On the count output also we can have parallelism i.e. the results are still present across the cluster.
 
 SparkSQL
 --------
@@ -3725,7 +3725,7 @@ Q3. Number of active customers who placed at least one order
 Dataframe
 ---------
 result = orders_df.select("customer_id").distinct().count() ==> The output is a single value, so result is not a dataframe
-result.show() ==> should not be used bcz here result is not a dataframe it is a single value and error:- 'int' object has no attribute 'show'
+result.show() ==> should not be used because here result is not a dataframe it is a single value and error:- 'int' object has no attribute 'show'
 print(result) ==> we need to use this to display the output
 --> Here, count() will act like an action as it give as single value.
 
@@ -3752,8 +3752,8 @@ Transformation
 It acts as a transformation if we use "groupBy.action" because when the results are huge from the previous transformation then it should be given as input to another transformation. Because we need more parallelism.
 
 Ex:- 
-When we use "count" to find out the number of orders per each customer_id. Then we will get multiple key values as output from "groupBY" bcz it will return each row for each customer_id. 
-Basically "groupBy" will collect all the similar key values as a set on the top of it we need to perform "count" transformation bcz we need to get the aggregated value for each key.
+When we use "count" to find out the number of orders per each customer_id. Then we will get multiple key values as output from "groupBY" because it will return each row for each customer_id. 
+Basically "groupBy" will collect all the similar key values as a set on the top of it we need to perform "count" transformation because we need to get the aggregated value for each key.
 Here "count" is getting some hundreds of similar key values as input and it is returning 1 row as output for each key. (1L input rows from a single key also will give only 1 key as output)
 
 Action
@@ -3762,15 +3762,15 @@ It acts as a action if we use ".action" because when the results are less from t
 
 Ex:- When we use "count" to find how many rows in a dataframe. If we get 500 rows as output. We don't need to have this data to be present across the cluster and don't want parallelism.
 
-orderBy - Transformation (bcz for 1L rows input we will get <=1L rows)
-filter - Transformation (bcz for 1L rows input we will get <= 1L rows)
+orderBy - Transformation (because for 1L rows input we will get <=1L rows)
+filter - Transformation (because for 1L rows input we will get <= 1L rows)
 show - action ==> to get the results
 head - action ==> to display first few rows 
 tail - action ==> to display last few rows
 take - action ==> to get the results
 collect - action ==> to get the results
-distinct - transformation (bcz for 1L rows input we will get <=1L rows)
-join - transformation (bcz for 1L rows input we will get <=1L rows)
+distinct - transformation (because for 1L rows input we will get <=1L rows)
+join - transformation (because for 1L rows input we will get <=1L rows)
 
 utility --> wont change dataframe/RDD from one form to another & wont perform calculation and processing on dataframe. 
 
@@ -3787,7 +3787,7 @@ Performance Tuning... Optimization (reduced the cost, reduce the time taken)
 use cache, prefer reduceByKey over groupByKey, use optimized file formats like parquet
 
 2. Cluster Level optimization
-Am I giving enough resources to my job. Is Cluster having some issues. Bcz of this is the job not performed/executed in a efficient manner.
+Am I giving enough resources to my job. Is Cluster having some issues. because of this is the job not performed/executed in a efficient manner.
 
 How containers/executed formed on each machine?
 With this concept, we can understand how many jobs each worker node can process/how many tasks it can run parallelly on each worker node.
@@ -3810,7 +3810,7 @@ We need to understand about Executor. It is container which will hold the resour
 
 ***** Executor is a container that hold the resources like CPU and RAM *****
 
-1 Node can have more than 1 Executor. So that instead of a single Executor holding entire resources, we will breakdown into multiple containers bcz of that we can make use of resources more efficiently without loosing anything.
+1 Node can have more than 1 Executor. So that instead of a single Executor holding entire resources, we will breakdown into multiple containers because of that we can make use of resources more efficiently without loosing anything.
 
 1 worker node can have multiple executors (multiple containers)
 
@@ -3823,8 +3823,8 @@ There are two strategies when creating containers:-
 Intention is to create more number of executors with each executor holding minimum possible number of resources.
 total 16 executors each one of them is holding 1 CPU core and 4 Gb RAM.
 
-Drawabacks
-----------
+Drawbacks
+---------
 1. In this scenario we will loose the benefits of multi threading, due to which we can execute multiple tasks in a executor.
 2. A lot of copies of broadcast variables are required. Each executor should receive its own copy.
 
@@ -3962,7 +3962,7 @@ Is inferring the schema a right choice?
 Schema Enforcement
 ==================
 
-Inferring schema will be a problem bcz it will be a burden on system as spark has to scan entire data and end up time consuming and non-performing, may infer wrong schema.
+Inferring schema will be a problem because it will be a burden on system as spark has to scan entire data and end up time consuming and non-performing, may infer wrong schema.
 
 Inferring schema may be good for small data files but not for huge data (10Gb) files as it may end up taking hours also.
 
@@ -4004,7 +4004,7 @@ orders_sample1.csv, orders_sample2.csv & orders_sample3.csv to be created in Hom
 	
 	"order_status" changed from string to long 
 	
-	then when we run #df.show() --> order_status values will be "NULL" bcz of data type mismatch
+	then when we run #df.show() --> order_status values will be "NULL" because of data type mismatch
 	
 2. StructType (It is a system defined function, so we need to import)
   
@@ -4505,7 +4505,7 @@ Step 4.
 	|-- _c4 : double (nullable = true)
 	|-- _c5	: double (nullable = true)
 	
-Step 5. To change the defualt column names with required column names
+Step 5. To change the default column names with required column names
 	#refined_df = raw_df.toDF("order_item_id","order_id","product_id","quantity","subtotal","product_price")
 	
 Step 6.
@@ -4638,7 +4638,7 @@ dropDuplicates() ==> when we want to remove duplicates from selected columns
 	1	 Ram	27
 	2	 Shyam 	28
 	
-**** dropDuplicates is more flexibile than distinct bcz it can work on all columns and subset of columns in a table ****
+**** dropDuplicates is more flexibile than distinct because it can work on all columns and subset of columns in a table ****
 
 
 Spark Session in Detail
@@ -4769,7 +4769,7 @@ spark = sparkSession. \
 
 then Application ID will look like 'local-.....' in the history server.
 
-In this case driver itself will act as executor bcz it is single machine. Parallelism depends on no.of cores here.
+In this case driver itself will act as executor because it is single machine. Parallelism depends on no.of cores here.
 
 Its not a good practise to set master in Gateway Node.
 
@@ -4866,7 +4866,7 @@ Default caching will be on memory and disk. This storage level can be changed by
 
 ***** Whenever we perform caching, results will be seen in storage tab in Spark UI. We can check the results when application is running. But on termination of application we check in the History server but we can not see the cached results *****
 
-We use pyspark2 instead of pyspark3 to work/learn on caching bcz pyspark3 cluster is unstable.
+We use pyspark2 instead of pyspark3 to work/learn on caching because pyspark3 cluster is unstable.
 
 
 Cache practical's
@@ -4898,7 +4898,7 @@ When we run below commands,
 
 	#cached_df = df.cache()
 	
-	#cached_df.show() --> it will cache the 1st partition bcz show will return initial 20 records so it wont cache everything
+	#cached_df.show() --> it will cache the 1st partition because show will return initial 20 records so it wont cache everything
 	
 If we open the "http://rm.itversity.com/cluster" and go to storage to check the cached results we will see only 1 "cached partitions" and 11% "Fraction Cached"
 
@@ -4906,7 +4906,7 @@ This is because spark is smart that is why we get this output. It means when we 
 
 	#cached_df.head() --> returns the same output as the 1st partition is already cached (1 "cached partitions" and 11% "Fraction Cached"
 	
-	#cached_df.tail(10) --> returns 2 "cached partitions" and 22% "Fraction Cached" bcz of tail it should cache the 9th partition
+	#cached_df.tail(10) --> returns 2 "cached partitions" and 22% "Fraction Cached" because of tail it should cache the 9th partition
 	
 ***** spark will cache only the partitions that are required *****
 
@@ -4966,7 +4966,7 @@ Now if we run the same count command again,
 
 	=> Then we can find it from "InMemoryTableScan" instead of "Scan csv" <=
 
-In this cluster, "Dynamic Resource Allocation" enabled bcz of that we can see different number of executors each time we run the action..,
+In this cluster, "Dynamic Resource Allocation" enabled because of that we can see different number of executors each time we run the action..,
 
 we started with 1 driver and 2 executors and once we performed caching then other executors added. After some time if the cluster is idle some of the executors will be killed.
 
@@ -4998,29 +4998,29 @@ When we run the below command,
 	and in "Storage" tab it shows 1 "cached partitions" and 11% "Fraction Cached"
 	
 After this if I run the command,
-	#filtered_results = orders_df.filter("customer_id == 100000") --> wont happen anything bcz it is a transformation
+	#filtered_results = orders_df.filter("customer_id == 100000") --> wont happen anything because it is a transformation
 	
-	#filtered_results.show() --> then it will scan the entire orders data bcz it needs to perform the above filter transformation as a part of Execution plan so that caching of entire data will happen simultaneously each block by block.	
+	#filtered_results.show() --> then it will scan the entire orders data because it needs to perform the above filter transformation as a part of Execution plan so that caching of entire data will happen simultaneously each block by block.	
 	
 	We can check the "Storage" tab then you will find 9 "cached partitions" and 100% "Fraction Cached"
 	
-***** If we re-execute the same steps/run the action after caching the output will be really quick bcz of InMemoryTableScan *****
+***** If we re-execute the same steps/run the action after caching the output will be really quick because of InMemoryTableScan *****
 ----------------
 When we run the below command,
 	#orders_df.select("order_id","order_status").filter("order_status = 'CLOSED'").cache()
 
-My doubt is that in "Storage" Tab of "Spark UI" it should return 9 "cached partitions" and 100% "Fraction Cached" bcz of filter it has to scan entire data.
+My doubt is that in "Storage" Tab of "Spark UI" it should return 9 "cached partitions" and 100% "Fraction Cached" because of filter it has to scan entire data.
 
-But bcz of ".cache()" which is just like ".show()" it will scan only the 1st partition" and "Storage" Tab of "Spark UI" it will return 1 "cached partitions" and 11% "Fraction Cached" and cached memory of the partition size will be 343 Kb, previously it was 33 Mb
+But because of ".cache()" which is just like ".show()" it will scan only the 1st partition" and "Storage" Tab of "Spark UI" it will return 1 "cached partitions" and 11% "Fraction Cached" and cached memory of the partition size will be 343 Kb, previously it was 33 Mb
 
 If i run any action followed by above command then it scan and cache the entire data so that it returns 9 "cached partitions" and 100% "Fraction Cached".
 ----------------
 
 If we would have run the below command,
-	#cached_result = orders_df.select("order_id","order_status").filter("order_status = CLOSED").cache() --> then it would have not cached anything bcz it is assigned to a dataframe
+	#cached_result = orders_df.select("order_id","order_status").filter("order_status = CLOSED").cache() --> then it would have not cached anything because it is assigned to a dataframe
 	
 In terms of scanning the data both
-	#orders_df.cache()		and 	#orders_df.show()  ==> will scan 1 partition only bcz they will return top 10 rows
+	#orders_df.cache()		and 	#orders_df.show()  ==> will scan 1 partition only because they will return top 10 rows
 	
 Scenario:-
 --------
@@ -5054,7 +5054,7 @@ and if we run almost same command by modifying filter condition,
 and if we run almost same command by modifying few things,
 	6. orders_df.select("order_status").filter("order_id > 100").count()
 	
-step 5 and 6 won't make use of cache bcz of difference in "Analyzed Plan" i.e. filter condition different.
+step 5 and 6 won't make use of cache because of difference in "Analyzed Plan" i.e. filter condition different.
 
 *****
 
@@ -5088,7 +5088,7 @@ If we run the below commands,
 	
 	3. orders_df.select("order_status").filter("order_id > 10").count() --> it won't make use of cached data
 	
-Now 2, 3 works different bcz, step 3 internally becomes as below,
+Now 2, 3 works different because, step 3 internally becomes as below,
 
 	3. orders_df.select("order_status","order_id").filter("order_id > 10").count()
 	
@@ -5158,7 +5158,7 @@ Step 6. cached_df = orders_df.cache()
 
 step 7. cached_df.count() --> everything will be cached, so it takes times and result will be available in "Storage" tab of Spark UI in Deserialized form.
 
-Step 8. cached_df.distinct().count() --> this will take very few seconds bcz of caching and 3 stages (Locality Level - PROCESS_LOCAL)
+Step 8. cached_df.distinct().count() --> this will take very few seconds because of caching and 3 stages (Locality Level - PROCESS_LOCAL)
 
 
 **** 
@@ -5230,16 +5230,16 @@ It will take data from "InMemoryTableScan"
 Step 10. Run some query
 		 #spark.sql("select distinct("order_status") from itv028185_sparktable_caching.itv028185_orders").show() 
 
-Bcz of this action, multiple jobs are created. But in "SQL" tab only 1 ID gets created for multiple Job ID's.
+because of this action, multiple jobs are created. But in "SQL" tab only 1 ID gets created for multiple Job ID's.
 
 But overall 209 tasks will gets created by combining all the jobs
 
 Step 11. Run some query
 		 #spark.sql("select count(distinct("order_status")) from itv028185_sparktable_caching.itv028185_orders").show()
 		 
-Bcz of this action, 1 job is created.
+because of this action, 1 job is created.
 
-But overall 210 tasks will gets created bcz 200 for wide transformation (bcz of 200 partitions), 9 for blocks and 1 for final count.
+But overall 210 tasks will gets created because 200 for wide transformation (because of 200 partitions), 9 for blocks and 1 for final count.
 
 Step 12. How to uncache
 		 #spark.sql("uncache table itv028185_sparktable_caching.itv028185_orders")
@@ -5422,7 +5422,7 @@ Now we want to put the results of Dataframe back to HDFS,
 									
 	2. orders_df.write.format("parquet").saveAsTable("itv028185_caching_demo_db.itv028185_orders1_ext")
 	
-Bcz command 1 by default will works as command 2, bcz parquet format works very will spark. parquet is a optimized format requires less space, so much faster for processing, not human readable and default format in latest version of spark.
+because command 1 by default will works as command 2, because parquet format works very will spark. parquet is a optimized format requires less space, so much faster for processing, not human readable and default format in latest version of spark.
 
 Parquet holds metadata along with data i.e. how many records, data types of columns. So it will be quick when we run count(*) kind of commands. 
 
@@ -5430,9 +5430,9 @@ To check whether the files are saved or not,
 
 	#hadoop fs -ls /user/itv028185/warehouse/itv028185_caching_demo_db/itv028185_orders1_ext
 	
-	You can see 9 parquet files got created bcz 1.1 Gb is 9 blocks. And "parquet" format data will be more compressed compared to "csv" format files.
+	You can see 9 parquet files got created because 1.1 Gb is 9 blocks. And "parquet" format data will be more compressed compared to "csv" format files.
 	
-	ex: Same 802 Mb csv file size will be 111.4 Mb parquet file size bcz of "snappy" compression.
+	ex: Same 802 Mb csv file size will be 111.4 Mb parquet file size because of "snappy" compression.
 
 2 Kinds of file formats
 -----------------------
@@ -5454,7 +5454,7 @@ when you run the below command,
 
 	select order_id, customer_id from orders
 
-It has to read the entire rows in order to get the order_id and customer_id columns bcz of row based storage. We cannot pick the values of required columns directly.
+It has to read the entire rows in order to get the order_id and customer_id columns because of row based storage. We cannot pick the values of required columns directly.
 
 2. Column based	- parquet, orc (works well with HIVE) ==> When you want only subset of the column values from the table
 
@@ -5466,10 +5466,10 @@ when you run the below command,
 
 	select order_id, customer_id from orders
 
-It will give the values of required columns only no need to scan the entire rows. Bcz of this it is optimized.
+It will give the values of required columns only no need to scan the entire rows. because of this it is optimized.
 
 After saving table in parquet format,
-when we run the count command for this table output will seamless without any caching that is bcz of parquet as it will check the metadata which is stored in the file along with data. Amount of data it will scan also will very less (i.e. 17 Kb metadata) (Locality Level - NODE_LOCAL)
+when we run the count command for this table output will seamless without any caching that is because of parquet as it will check the metadata which is stored in the file along with data. Amount of data it will scan also will very less (i.e. 17 Kb metadata) (Locality Level - NODE_LOCAL)
 	#spark.sql("select count(*) from itv028185_caching_demo_db.itv028185_orders1_ext").show()
 
 But when we run the count command for another table where data is stored in csv format it will take time (i.e. scanning entire data 801.9 Mb)
@@ -5480,7 +5480,7 @@ Now let us cache the table where data is stored in parquet format,
 
 Cached data will be available in "Storage" tab of Spark UI results like 3 - "Cached Partitions"  100% Fraction - Cached	 Size in Memory - 269.4 Mb
 
-When we run the same count command on the cached table it will scan the cached data (269.4 Mb) and takes time bcz it cannot use the optimization of parquet where it can check the metadata. (Locality Level - PROCESS_LOCAL)
+When we run the same count command on the cached table it will scan the cached data (269.4 Mb) and takes time because it cannot use the optimization of parquet where it can check the metadata. (Locality Level - PROCESS_LOCAL)
 	#spark.sql("select count(*) from itv028185_caching_demo_db.itv028185_orders_ext").show()
 
 
@@ -5588,7 +5588,7 @@ Resource Manager will co-ordinate with one of the Node Managers on the worker no
 
 Let us consider that a container is created on Worker Node 3. Inside that container it will start a service called ApplicationMaster.
 
-This ApplicatonMaster will act as local manager to manage this application. (Actually ApplicationMaster is created bcz Resource Manager will gets overburdened with lot of requests getting from multiple developers) 
+This ApplicatonMaster will act as local manager to manage this application. (Actually ApplicationMaster is created because Resource Manager will gets overburdened with lot of requests getting from multiple developers) 
 
 ***** 1 ApplicationMaster per Application which will manage the completely *****
 
@@ -5641,7 +5641,7 @@ Spark will run in 2 modes:-
 
 1. Client Mode - Notebook, pyspark shell - Interactive Mode - Spark Driver runs outside the cluster. It runs on the Gateway/Edge Node.
 
-In this case, Driver will running on Gateway/Edge Node as a part of client mode. Driver wont run as part of cluster, it is running outside the cluster i.e. on Gateway/Edge Node bcz we want to see the results.
+In this case, Driver will running on Gateway/Edge Node as a part of client mode. Driver wont run as part of cluster, it is running outside the cluster i.e. on Gateway/Edge Node because we want to see the results.
 
 Whenever we run "collect", "show" results are brought to driver, if driver runs on the Gateway/Edge Node (locally) then only we can see the results.
 
@@ -6047,7 +6047,7 @@ Now same thing we will follow i.e. creating a spark table and running our expect
 	     from serverlogs 
 	     group by log_level, Month order by Month").show() 
   
-  output:- (Not Expected Output - Bcz sorting is happening based on the MonthName in dictionary order)
+  output:- (Not Expected Output - because sorting is happening based on the MonthName in dictionary order)
   log_level	Month	  total_occurance
                 April
                 August
@@ -6059,7 +6059,7 @@ Now same thing we will follow i.e. creating a spark table and running our expect
 	     from serverlogs 
 	     group by log_level, Month order by Month_num).show()
 
-  output:- (Not Expected Output - Bcz sorting is happening based on the Month_num (string) in dictionary order)
+  output:- (Not Expected Output - because sorting is happening based on the Month_num (string) in dictionary order)
   log_level	Month	  total_occurance     Month_num
                 January                          1
                 October                         10 
@@ -6132,7 +6132,7 @@ DEBUG       19201      12097
 optimization that we can do
 ---------------------------
 
-We are giving month_list by default to the spark, bcz when we mention 'pivot("month")' so that spark need not to scan the 'log_time' data and fetch the month values as no.of months are fixed and along with this we get the output columns starting from January, February,...
+We are giving month_list by default to the spark, because when we mention 'pivot("month")' so that spark need not to scan the 'log_time' data and fetch the month values as no.of months are fixed and along with this we get the output columns starting from January, February,...
 
 month_list = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
@@ -6214,14 +6214,14 @@ For this 2 ways are available:-
 1. Ingest (orders/customers tables) from MySQL to Datalake (i.e. HDFS, Amazon S3, Azure ADLS Gen2, GCS) using ADF (modern stack & cloud based solution), ETL Tools like (Informatica, Abinitio) 
 *** Get the datasets from Database to Datalake using an Ingestion framework and once it is in Datalake we then process data in spark using Standard Dataframe Reader API (Best Approach) ***
 
-2. To connect to External Sources from Spark Directly  *** Not recommended approach bcz Datalake should be our storage not others ***
+2. To connect to External Sources from Spark Directly  *** Not recommended approach because Datalake should be our storage not others ***
 You can connect to MySQL and create a spark dataframe from there. Data is residing in MySQL, Mongodb, Cassandra, Snowflake and we can directly connect to them using spark API and create a Dataframe. 
 	
-But this way is not recommended bcz spark works based on partitions in our Datalake i.e. block size. So we will have control and flexibility if we have data in our Datalake. Bcz these data sources / systems will have their own capacities / functionalities.
+But this way is not recommended because spark works based on partitions in our Datalake i.e. block size. So we will have control and flexibility if we have data in our Datalake. because these data sources / systems will have their own capacities / functionalities.
 
 External sources should not be our storage, instead our storage should be the datalake only.
 
-Bcz spark works in parallel how do we know how many jobs will run, how many tasks will run?
+because spark works in parallel how do we know how many jobs will run, how many tasks will run?
 
 3 Modes in reading
 ==================
@@ -6277,7 +6277,7 @@ While writing the dataframe to disk
 
 --> csv will take more space compared to Parquet
 
---> json will be the worst format, as it will be bulkier than csv bcz it would have to embed the column names with each record i.e. key, value pair
+--> json will be the worst format, as it will be bulkier than csv because it would have to embed the column names with each record i.e. key, value pair
 
 --> orc will be very optimized but it will be next to parquet in terms of performance but take less space compared to parquet
 
@@ -6317,7 +6317,7 @@ After this, when we try to create a new dataframe by reading the files in the fo
 
 when we run #spark.sql("select count(*) from orders where order_status = 'CLOSED'")
 
-Now the system need to scan only 9 files in 1 partition (since it will check only the 1 folder "/user/itv028185/sparkwriter_partition_demo1/orders_status=CLOSED") and this is bcz we have used partitionBy while writing the Dataframe to disk.
+Now the system need to scan only 9 files in 1 partition (since it will check only the 1 folder "/user/itv028185/sparkwriter_partition_demo1/orders_status=CLOSED") and this is because we have used partitionBy while writing the Dataframe to disk.
 (28L records scanned)
 
 To verify how many records scanned, open "ALL APPLICATIONS UI" --> Click on ur "application_id" --> Click on "ApplicationMaster" --> Go to SQL and verify by opening the Query Description.
@@ -6380,9 +6380,9 @@ Lets create a dataframe by reading the files in the above folders and then check
 .option("path","/user/itv028185/partition_demo_output2") \
 .save()
 
-#customer_final_df.rdd.getNumPartitions()  output:- 1 (bcz only 1 partition, so 1 file in each subfolder)
+#customer_final_df.rdd.getNumPartitions()  output:- 1 (because only 1 partition, so 1 file in each subfolder)
 
-Now when we run the below queries system will scan only 1 file, bcz customer_city='Caguas' is only in customer_state='PR'. If it is in 2 folders then it has to scan 2 files.
+Now when we run the below queries system will scan only 1 file, because customer_city='Caguas' is only in customer_state='PR'. If it is in 2 folders then it has to scan 2 files.
 
 #spark.sql("select count(*) from customers where customer_state='PR' and customer_city='Caguas'").show()
 
@@ -6433,7 +6433,7 @@ Basically it will follow Hash Function (MapReduce). It will decide what records 
 .bucketBy(4,"customer_id") \
 .saveAsTable("itv028185_bucketingdb.customers_new")
 
-So bcz of this 4 folders will get created inside the path "/user/itv028185/Warehouse/itv028185_bucketingdb.db/customers_new" as we mentioned 4 Buckets.
+So because of this 4 folders will get created inside the path "/user/itv028185/Warehouse/itv028185_bucketingdb.db/customers_new" as we mentioned 4 Buckets.
 
 Partitioning - Gives folders i.e. no.of folders = no.of distinct values in the partitioned column
 
@@ -6502,7 +6502,7 @@ Total cluster has 320 CPU cores and 1280 GB RAM
 
 How many parallel tasks can be run on this cluster?
 --------------------------------------------------
-320 parallel tasks bcz we have 320 CPU core (i.e. 1 CPU core for 1 task execution) but some will go for background process and others.
+320 parallel tasks because we have 320 CPU core (i.e. 1 CPU core for 1 task execution) but some will go for background process and others.
 
 Let us consider that we can have an executor of size
 5 CPU core (1 CPU core for background processing) 
@@ -6520,7 +6520,7 @@ As a part of Memory Management, 84 GB RAM is divided into below parts
 	- storage memory (30%)
 	- execution memory (30% - 26 Gb)
 
-Now, you can run 20 parallel tasks bcz 1 CPU core for 1 task execution 
+Now, you can run 20 parallel tasks because 1 CPU core for 1 task execution 
 
 Each core will get ~1.3 GB of RAM (execution memory). If we try to handle partition more than 1.4 GB then the processing will be very slow as it might spill few things to disk and take it back / throw OOM exception.
 
@@ -6606,11 +6606,11 @@ spark = SparkSession. \
 	getOrCreate()
 
 #spark.spartContext.defaultParallelism = 2 (changes based on the amount of load from 2 to 10, as per this cluster)
-Bcz I have 2 CPU cores only, so 2 executors - 1 CPU Core and 1 GB RAM for this moment. To verify this,
+because I have 2 CPU cores only, so 2 executors - 1 CPU Core and 1 GB RAM for this moment. To verify this,
 
 Open "All Applications UI" --> click on 'Application_ID' --> click on 'ApplicationMaster' 
 
-Here you will see "Executor 1 and 2 added & Executor Driver added". This is bcz of "Dynamic Resource Allocator" is enabled. To verify this,
+Here you will see "Executor 1 and 2 added & Executor Driver added". This is because of "Dynamic Resource Allocator" is enabled. To verify this,
 
 Go to "Environment" --> search with "dynamicAllocation" then you will "true" and Max and Min Executors also.
 
@@ -6634,7 +6634,7 @@ task 1 - found the distinct values of order_status in partition 1 (128 Mb data i
 .
 .
 
-The results of Stage 1 are shuffled and Stage 2 will get created bcz of wide transformation with 200 shuffle partitions
+The results of Stage 1 are shuffled and Stage 2 will get created because of wide transformation with 200 shuffle partitions
 
 In Stage 2 - all the CLOSED would have gone to 1 partition based on Hash Function Concept
 
@@ -6781,7 +6781,7 @@ when we have 2 executors each with 1 Gb RAM and 1 CPU core
 
 Overall - 2 CPU cores -> So that we can execute 2 tasks in parallel at max.
 
-If partition size is 550 mb, we would get 2 partitions and then we could have executed both partitions in parallel but there is a chance that we may get OOM while execution bcz we will get 30% only for execution memory.
+If partition size is 550 mb, we would get 2 partitions and then we could have executed both partitions in parallel but there is a chance that we may get OOM while execution because we will get 30% only for execution memory.
 
 spark recommends partition size should be <= 200 mb
 
@@ -6822,8 +6822,8 @@ so partition size will be min(128 mb (maxPartitionBytes), 650 mb (file_size/defa
 And finally 1600 tasks in parallel --> 1600 --> till 8000 partitions got executed
 
 *******
-1600 CPU cores and 8000 partitions are fine bcz we can run the 1600 tasks multiple times and make use of complete cluster capacity 
-But 1600 CPU cores and 800 partitions are not fine bcz we are under utilising the cluster capacity due to which some resources are wasted 
+1600 CPU cores and 8000 partitions are fine because we can run the 1600 tasks multiple times and make use of complete cluster capacity 
+But 1600 CPU cores and 800 partitions are not fine because we are under utilising the cluster capacity due to which some resources are wasted 
 *******
 
 
@@ -6842,7 +6842,7 @@ What if we have file which is not splitable?
 -------------------------------------------
 Sometimes when we use compression techniques (like snappy, gzip) with the csv files then these files are not splitable. i.e. file corrupts
 
-1 big file with size 300 mb and when we try to create a dataframe out of it. You will have only 1 partition bcz if we split, data will be corrected. So these compression techniques with csv files are not recommended. 
+1 big file with size 300 mb and when we try to create a dataframe out of it. You will have only 1 partition because if we split, data will be corrected. So these compression techniques with csv files are not recommended. 
 
 But if we apply "Snappy" compression technique on "parquet" file, we can split the file so it is recommended.
 
@@ -6864,7 +6864,7 @@ new_orders_df = orders_df.repartition(1)
 
 new_orders_df.rdd.getNumPartitions() ==> 1
 
-Now if I wirte "new_orders_df" dataframe to disk we will get 1 file only.
+Now if I write "new_orders_df" dataframe to disk we will get 1 file only.
 
 #new_orders_df.write \
 .format("csv") \
@@ -6890,7 +6890,7 @@ Lets read the above created file and create a new dataframe,
 .schema(orders_schema) \
 .load("/user/itv028185/orders_gz")
 
-#new_orderes_df1.rdd.getNumPartitions() ==> 1 (bcz the file is not splitable, though file size is > 128 mb)
+#new_orderes_df1.rdd.getNumPartitions() ==> 1 (because the file is not splitable, though file size is > 128 mb)
 
 &&&&&& Basically the file should be splitable then only we can get best benefits like parallelism &&&&&&
 
@@ -6936,7 +6936,7 @@ Now lets try to read the above file and create a dataframe and check how many pa
 .schema(orders_schema) \
 .load("/user/itv028185/orders_final")
 
-#final_new_orders_df.rdd.getNumPartitions() ==> 10 (bcz 2 53.6 mb files get combined into 1 file as it will be < 128 mb) 
+#final_new_orders_df.rdd.getNumPartitions() ==> 10 (because 2 53.6 mb files get combined into 1 file as it will be < 128 mb) 
 
 spark.conf.get("spark.sql.files.maxPartitionBytes") // 128 mb
 
@@ -7111,7 +7111,7 @@ Since we have only 9 different "order_status" we will have 9 partitions at max w
 
 But if we have 400 different "order_status" then all the 200 shuffle partitions will have data and each partition will have 2 different "order_status".
 
-The problem that arise here is that Task Scheduler is unnecessarily overburdened to schedule 200 tasks, though only 9 will work. Bcz it has to run the task that doesnot work.
+The problem that arise here is that Task Scheduler is unnecessarily overburdened to schedule 200 tasks, though only 9 will work. because it has to run the task that doesnot work.
 
 If we verify the data in the HDFS path "/user/itv028185/output007",
 
@@ -7123,7 +7123,7 @@ Here you will/should see only the files that contains data.
 
 If you want to do testing, without writing the data to disk by invoking the entire flow use the below command, (noop - no operation)
 
-#orders_df.groupBy("order_status").count().write.format("noop").mode("overwrite").save() (This will execute quickly bcz we are not writing to the disk)
+#orders_df.groupBy("order_status").count().write.format("noop").mode("overwrite").save() (This will execute quickly because we are not writing to the disk)
 
 Even try this and it work same way,
 
@@ -7154,12 +7154,12 @@ To see the entire plan in SPARK UI dont run ".show()" instead write it to the di
 
 #orders_df.join(customers_df,orders_df.customer_id=customers_df.customer_id,"inner").write.format("noop").mode("overwrite").save() {210 tasks}
 
-Here after shuffling, sorting will take place bcz sorting will make sure that it can match the customer_id from both dataframes. 
+Here after shuffling, sorting will take place because sorting will make sure that it can match the customer_id from both dataframes. 
 
 "Shuffle Sort Merge Join" (Shuffle - Same Customer_id from both dataframes will sit on single partition)
  -----------------------
 
-Bcz of this shuffling the execution will get delayed. So our intention is to reduce/avoid shuffling.
+because of this shuffling the execution will get delayed. So our intention is to reduce/avoid shuffling.
 
 
 More on Broadcast Join
@@ -7178,7 +7178,7 @@ and run the below command then you will see better performance compared to previ
 
 #orders_df.groupBy("order_status").count().write.format("csv").mode("overwrite").save("output007")
 
-***** So basically whenever Broadcast Join is happened then performance is improved bcz there is no shuffling involved *****
+***** So basically whenever Broadcast Join is happened then performance is improved because there is no shuffling involved *****
 
 Scenario:-
 --------
@@ -7186,12 +7186,12 @@ The below is the issue, we need to bring all the keys in order dataset and custo
 
 			node1 		node2 		node3 		node4
 orders		p1,p2		p3,p4		p5,p6		p7,p8,p9(1012) ----- bigger dataset
-customers  	p1,p2(1012)										   ----- small dataset (Bcz 1 entry for 1 customer)
+customers  	p1,p2(1012)										   ----- small dataset (because 1 entry for 1 customer)
 									p9(1012) ----
 											     |--- Shuffled the data to get same customer_id on a single node (ex:- node 3)
 									p2(1012) ----
 
-To overcome this issue we are trying to copy the entire customers dataset on all the nodes bcz the customers dataset is small so that all the customers data will be on the same machine so it performs the data processing based on DATA LOCALITY principle.
+To overcome this issue we are trying to copy the entire customers dataset on all the nodes because the customers dataset is small so that all the customers data will be on the same machine so it performs the data processing based on DATA LOCALITY principle.
  
 We may think this might be redundancy but the dataset is small i.e. in Kb/Mb's. So, we are broadcasting the copy of customers dataset on all the nodes.
 
@@ -7241,7 +7241,7 @@ Different types of Joins
 
 inner join		- Works using Broadcast Join
 left  join		- Works using Broadcast Join
-right join      - orders_df and customers_df (Broadcast Join wont happen bcz we are comparing a part of orders data with complete customers data then 
+right join      - orders_df and customers_df (Broadcast Join wont happen because we are comparing a part of orders data with complete customers data then 
                   we might get "NULL" for non-matching rows from the partition p1 which is not correct. Eventually it works normally like the way it works when BroadcastJoin is disabled.)
 full outer join - Never use Broadcast Join
 
@@ -7292,7 +7292,7 @@ Now lets create a dataframe (mapping_df) by reading a file from the path "/publi
 
 #orders_new_df.join(mapping_df, orders_new_df.order_status == mapping_df.status,"inner").write.format("noop").mode("overwrite").save()
 
-When we run the above command, job will get triggered and it will have 224 tasks. Out of which 1 task will hold 525 Mb of data (460L records) i.e. it contains "COMPLETE" order_status and it will take 34 Sec to get completed bcz of Partition Skew.
+When we run the above command, job will get triggered and it will have 224 tasks. Out of which 1 task will hold 525 Mb of data (460L records) i.e. it contains "COMPLETE" order_status and it will take 34 Sec to get completed because of Partition Skew.
 
 **** Partition Skew is a scenario where out of 9 distinct order_status keys, only 1 key having huge data in the partition than others ****
 
@@ -7318,7 +7318,7 @@ COMPLETE3
 
 Recap:-
 
-We have 200 shuffle partitions but only few of them have data. Bcz it puts load on task scheduler unnecessarily.
+We have 200 shuffle partitions but only few of them have data. because it puts load on task scheduler unnecessarily.
 
 when there is dominating key / key which is having huge amount of data and there is a partition skew.
 
@@ -7329,7 +7329,7 @@ Broadcast Join - When we have one bigger dataset and another smaller (<10 mb) da
 
 Challenges that we have are:-
 
-1. We have 200 shuffle partitions but only few of them have data. Bcz it puts load on task scheduler unnecessarily.
+1. We have 200 shuffle partitions but only few of them have data. because it puts load on task scheduler unnecessarily.
 
 2. when there is dominating key / key which is having huge amount of data and there is a partition skew.
 
@@ -7341,7 +7341,7 @@ When we run,
 
 #orders_df.join(customers_df.distinct(), orders_df.customer_id == customers_df.distinct().customer_id, "inner").write.format("noop").mode("overwrite").save()
 
-Then it will create a 411 tasks (9 tasks for orders, 2 tasks for customers and 400 tasks for both distinct and join) bcz we have 2 wide transformations (distinct and join) and this join will still follow "Shuffle Sort Merge Join".
+Then it will create a 411 tasks (9 tasks for orders, 2 tasks for customers and 400 tasks for both distinct and join) because we have 2 wide transformations (distinct and join) and this join will still follow "Shuffle Sort Merge Join".
 
 Though we have done distinct due to which size of customers_df reduced to ~1 Mb only why Broadcast Join is not happening?
 	 
@@ -7422,7 +7422,7 @@ After enabling AQE when we run the below command,  overall 29 sec for complete j
 
 #orders_new_df.join(mapping_df, orders_new_df.order_status == mapping_df.status,"inner").write.format("noop").mode("overwrite").save()
 
-If we enable BroadcastJoinThreshold along with AQE and run the below command, then the execution of the job will be much more faster (15 sec) (24 tasks creted) bcz shuffling and sorting are not required along with Partition Skew as we are not doing shuffling i.e. same key going to same partition. It will do Broadcast Hash Join.
+If we enable BroadcastJoinThreshold along with AQE and run the below command, then the execution of the job will be much more faster (15 sec) (24 tasks creted) because shuffling and sorting are not required along with Partition Skew as we are not doing shuffling i.e. same key going to same partition. It will do Broadcast Hash Join.
 
 #spark.conf.get('spark.sql.autoBroadcastJoinThreshold') => '10485760b'
 
@@ -7438,7 +7438,7 @@ Before enabling AQE when we run the below command, 411 tasks get created as cust
 
 #orders_df.join(customers_df.distinct(),orders_df.customer_id == customers_df.distinct().customer_id, "inner").write.format("noop").mode("overwrite").save()
 
-After enabling AQE when we run the below command, Broadcast Join enabled by default so it has taken (14 sec). Here shuffling will be done initially bcz during the shuffle only we got to know the run-time stats. We are not performing sort and merge.
+After enabling AQE when we run the below command, Broadcast Join enabled by default so it has taken (14 sec). Here shuffling will be done initially because during the shuffle only we got to know the run-time stats. We are not performing sort and merge.
 
 #spark.conf.set('spark.sql.adaptive.enable',True)
 
@@ -7636,7 +7636,7 @@ Now write the customers_df data back to disk,
 
 #spark.sql("select * from orderstable201 join customerstable201 on orderstable201.customer_id == customerstable201.customer_id").write.format("noop").mode("overwrite").save()
 
-The above job doesnot have shuffling and 8 tasks got created bcz of 8 buckets and job completed in 9 sec
+The above job doesnot have shuffling and 8 tasks got created because of 8 buckets and job completed in 9 sec
 
 &&&&&
 In SPARK UI --> SQL the order will be like this,
@@ -7654,11 +7654,11 @@ Now after bucketing,
 
 orders table 8 buckets	   customers table 8 buckets
 
-orders - bucket 1	JOIN    customers - bucket 1  ==> As we are bucketing and sorting the data based on "customer_id" both will hold same keys bcz of Hash Function is consistent. 
+orders - bucket 1	JOIN    customers - bucket 1  ==> As we are bucketing and sorting the data based on "customer_id" both will hold same keys because of Hash Function is consistent. 
 
 orders - bucket 2   JOIN    customers - bucket 2
 
-No shuffling is involed in this process even during bucketing bcz 9 partitions in each partitions 8 files are created based on bucketing.
+No shuffling is involed in this process even during bucketing because 9 partitions in each partitions 8 files are created based on bucketing.
 
 Dividing and applying Hash function is a costly but one time operation and we will eventual gains.
 
@@ -7703,6 +7703,8 @@ Week-11(Apache Spark Optimizations 1)
 Memory Management in Apache Spark
 =================================
 
+Basically we need to know how memory allocation is done in various segments. 
+
 If you are requesting for Executor Memory - 2 GB 
 
 --executor-memory 2G (during spark-submit command execution)
@@ -7729,7 +7731,7 @@ Error:-
 -----
 Required executor memory (8192),
 overhead (819 MB),
-and Pyspark memory (0 MB),
+and PySpark memory (0 MB),
 is above the max threshold (8192 MB) of this cluster! please check the values of yarn.scheduler.maximum-allocation-mb and yarn.nodemanager.resource.memory-mb
 
 yarn.scheduler.maximum-allocation-mb = 8192 Mb (We cannot get anything more than this including overhead memory)
@@ -7741,13 +7743,11 @@ If we request for 2 GB Executor Memory?
 
 2 GB - executor (JVM)
 
-Now executor memory is divided into,
-
 300 MB - Reserved Memory for Spark Engine
 
 1.7 GB - Is divided into 2 parts
  
-	- 60% unified area (Storage Memory & Execution Memory) - 1 GB
+    - 60% unified area (Storage Memory & Execution Memory) - 1 GB
     - 40% user memory - 700 MB
 
 384 MB - overhead memory (outside JVM)
@@ -7759,13 +7759,13 @@ Overall Summary
 1 gb - Storage & Execution Memory 
 	500 mb - storage memory
 	500 mb - execution memory
-700 mb - user memory
+700 mb - user memory (2048 - 300)-(1*0.6) = 699 mb
 
-overhead memory - VM related overheads, system will use this for various things like safegaurding againt OOM error
-reserved memory - 300 mb (spark engine)
-storage memory - whenever we do cache, persist all this will store here (Dataframe & Spark SQL related opertions)
-execution memory  - whenever we do sort, join, aggregation & shuffle all of these will require temporary memory for execution (Dataframe & Spark SQL related opertions)
-user memory - For all RDD related operations, user-defined data structures such as Hash Table / Hash Map.
+overhead memory - VM related overheads, system will use this for various things like safeguarding against OOM error
+reserved memory - 300 mb per executor (used by spark engine)
+storage memory - whenever we do cache, persist all these will store here (Dataframe & Spark SQL related operations)
+execution memory  - whenever we do sort, join, aggregation & shuffle all of these will require temporary memory for execution (Dataframe & Spark SQL related operations)
+user memory - For all RDD related operations, user defined data structures such as Hash Table / Hash Map.
 
 *** Execution memory can take some memory from storage memory provided it is free and vice-versa ***
 
@@ -7778,7 +7778,7 @@ Scenario 1:
 
 lets consider there is no execution and we have cached 700 Mb of data,
 
-now if execution requires some memory then it can evict storage memory to a certain threshold of 200 mb.
+now if execution requires some memory then it can evict storage memory up to a certain threshold of 200 mb.
 
 Scenario 2:
 ----------
@@ -7787,9 +7787,9 @@ Scenario 2:
 	- 500 mb (execution) 
 
 lets consider we did not do any caching and execution requires 700 Mb of memory,
-now if we want to store something and only 300 mb of storage memory is avaliable - for caching.
+now if we want to store something and only 300 mb of storage memory is available - for caching.
 
-If storage requires more memory then system cannot evict execution memory, storage cannot evict the execution memory.
+If storage requires more memory then system cannot evict execution memory.
 
 ***** Execution can evict storage memory to a certain threshold, but storage cannot evict execution memory *****
 
@@ -7814,7 +7814,7 @@ spark = sparkSession. \
 	
 After running this command, Go to SPARK UI --> Click on Executors 
 
-Here we will get 912.3 Mb (~1 GB) for unified area (storage and execution memory). Bcz out of 2 GB, 300 mb will go for reserved memory remamining is 1.7 Gb - 60% for unified are = 912.3 Mb
+Here we will get 912.3 Mb (~1 GB) for unified area (storage and execution memory). Because out of 2 GB, 300 mb will go for reserved memory remaining is 1.7 Gb - 60% for unified are = 912.3 Mb
 
 If you want to change the overhead memory
 -----------------------------------------
@@ -7825,7 +7825,7 @@ we can change here,
 Execution:-
 
 Now if we cache the orders_df --> new_orders_df = orders_df.cache()
-								  new_orders_df.count() --> 25831125 bytes
+				  new_orders_df.count() --> 25831125 bytes
 								 
 Now in Executors page --> Storage Memory --> 286.7 Mb / 912.3 Mb
 
@@ -7833,70 +7833,70 @@ Now we have joined orders_df and customers_df by disabling "autoBroadcastJoinThr
 
 Here you can observe that,
 
-Even though we are working with 1.2 Mb of data (shuffle Read Size) we require 68.1 Mb of Execution memory bcz it would have shuffled / done some calcuation based on the operation.
+Even though we are working with 1.2 Mb of data (shuffle Read Size/Records) we require 68.1 Mb of Execution memory because it would have shuffled / done some calculation based on the operation.
 
-If the amount of "Peak Execution Memory" would have execeeded the unified area memory. It would have resulted in "DISK SPILL".
+If the amount of "Peak Execution Memory" would have exceeded the unified area memory. It would have resulted in "DISK SPILL".
 
 So in 912.3 Mb we have cached 286.7 Mb, we are remaining with 625.6 Mb. So 200 tasks taken 69.5 Mb on average. So we are not getting DISK SPILL.
 
-But If we make shuffle partitions 2 instead of 200,
+But If we make shuffle partitions to 2 instead of 200,
 
 #spark.conf.set("spark.sql.shuffle.partitions","2")
 
 In this case,
 
-only 2 tasks will get created each of 196.9 Mb and 200.7 Mb i.e. shuffle read size.
+only 2 tasks will get created each of 196.9 Mb and 200.7 Mb i.e. shuffle read size/records.
 
-So it may consume more than 912.3 Mb of execution memory, bcz of this we have Spill(Memory) - 960 Mb and Spill(disk) - 15.4 Mb
+So it may consume more than 912.3 Mb of execution memory, because of this we have Spill(Memory) - 960 Mb and Spill(disk) - 15.4 Mb
+
+More is the DATA SPILL more is the time taken to execute the job as we need to go  	to disk to read data
 
 Metric              value       Meaning
 ------              -----       -------
-Shuffle Read Size	196.9 MB	Data received by the task from the shuffle stage.
-Execution Memory	912 MB		Peak execution memory used by the task or stage, depending on where you read the metric.
-Spill (Memory)		960 MB		Data spilled from execution memory into an intermediate in-memory representation during processing.
-Spill (Disk)		15.4 MB		Data written to disk because it could not remain in memory.
+Shuffle Read Size   196.9 MB	Data received by the task from the shuffle stage.
+Execution Memory    912 MB	Peak execution memory used by the task or stage, depending on where you read the metric.
+Spill (Memory)	    960 MB	Data spilled from execution memory into an intermediate in-memory representation during processing.
+Spill (Disk)	    15.4 MB	Data written to disk because it could not remain in memory.
 
 Spill happens because Spark cannot keep all the required intermediate data in memory, so it temporarily moves data to disk to continue processing.
 
-If we make it 4,
+If we make shuffle partitions to 4 from 2,
 
 #spark.conf.set("spark.sql.shuffle.partitions","4")
 
-then 4 tasks will run after shuffle but before shuffle we will have 9 tasks bcz file is of 1.1 Gb 
+then 4 tasks will run after shuffle but before shuffle we will have 9 tasks because file is of 1.1 Gb 
 
 Let us consider that we have 4 GB RAM, 4 CPU cores,
 
-28% - Storage Memory and 28% - Execution Memory = 2.4 Gb / 4 CPU cores i.e. 600 mb per core.
+28% - Storage Memory and 28% - Execution Memory
 
-So for each task we cannot use more than 600 Mb of data. When we are processing 300 mb of data and do sorting then Peak Execution Memory becomes 
-800 Mb and it will SPILL to DISK. 
+2.4 Gb / 4 CPU cores i.e. 600 mb per core.
+
+So for each task we cannot use more than 600 Mb of data. When we are processing 300 mb of data and do sorting then Peak Execution Memory becomes 800 Mb and it will SPILL to DISK.
+
 So we have to understand that each core should get good amount of memory so that SPILL becomes less.
 
 pyspark memory
 --------------
 
-By default 0, if we are using spark with scala/java we no need pyspark memory but if we use spark with python i.e. pyspark and when we are using python libraries (not related to pyspark) - then it initiates a python worker and it will need some memory. 
+By default 0, if we are using spark with Scala/java then we no need pyspark memory but if we are using spark with python i.e. when we are using python libraries (not related to spark) - then it initiates a python worker and it will need some memory. 
 
 Off-heap memory 
 --------------
 
 By default 0, it is outside the JVM (no Garbage Collection)
 
-In Heap Memory - whenever we create some objects in memory
+In Heap Memory - whenever we create some objects in memory, we have to free it up after execution right. Garbage collection takes time to free up the objects from the memory.
 
-we have to free it up right. Garbage collection takes time to free up the objects from the memory.
+Now if we grab a piece of memory outside JVM / outside Heap memory i.e. raw memory if we store something/ create some objects it is not subjected to garbage collection and OS will take care of freeing up them and it will be faster.
 
-Now if we grab a piece of memory outside JVM / Heap memory i.e. raw memory if we store something no garbage collection is required and OS will take care of it and it will be faster.
+So if we request 2 GB off-heap Memory and 2 Gb executor memory - 912.3 Mb (unified memory) 
 
-So if we request 2 GB off-heap Memory
+now storage and execution memory - 912.3 Mb (on-heap memory) + 2 Gb (Off-heap memory)
 
-2 Gb executor memory - 912.3 Mb (unified memory) 
+To make sure Garbage collection does not take more time, we need to combine heap and Off-heap memory to balance the things.
 
-now storage and execution memory - 912.3 Mb (on-heap memory) - 2 Gb (Off-heap memory)
-
-To make sure Garbage collection doesnot take more time, we need to combine on-heap and Off-heap memory to balance the things.
-
-Adding off-heap memory in Boiler Plate Code
+Adding off-heap memory in Boiler Plate Code,
 
 #from pyspark.sql import SparkSession
 import getpass
@@ -7907,12 +7907,12 @@ spark = sparkSession. \
 	config('spark.executor.memory','2G'). \
 	config('spark.executor.instances','1'). \
 	config('spark.dynamicAllocation.enabled','false'). \
-    config('spark.memory.offHeap.size','2G'). \
+        config('spark.memory.offHeap.size','2G'). \
 	config('spark.memory.offHeap.enabled','true'). \
-    config("spark.sql.warehouse.dir", f"/user/{username}/warehouse"). \
-    enableHiveSupport(). \
-    master('yarn'). \
-    getOrCreate()
+    	config("spark.sql.warehouse.dir", f"/user/{username}/warehouse"). \
+    	enableHiveSupport(). \
+    	master('yarn'). \
+    	getOrCreate()
 	
 After running this command, Go to SPARK UI --> Click on Executors --> In storage memory (0/2.9 GB)
 
@@ -7926,7 +7926,8 @@ And we re-ran the command likes creating to verify will there be any SPILL or no
 
 Now there is no SPILL and the Peak Execution Memory is 1.6 GB 
 
-Properties 
+Properties in order to update
+-----------------------------
  
 overhead - spark.executor.memoryOverhead (10% of Executor Memory)
 on-heap  - spark.executor.memory
@@ -7938,13 +7939,13 @@ Let us consider we request for X (spark.executor.memory)
 (X - 300 mb) * (0.6) = unified memory
 (X - 300 mb) * (0.4) = user defined memory
 
-We can increase the unified memory from 60% to 80% if you dont use user defined memory i.e. no need to create user defined data structures & RDD related operations set the below configuration 
+We can increase the unified memory from 60% to 80% if you don't use user memory i.e. no need to create user defined data structures & RDD related operations set the below configuration, 
 
-#spark.memory.fraction = 0.8
+	#spark.memory.fraction = 0.8 (from 60% to 80%)
 
-Now in unified area instead of having 50% for storage memory and 50% for execution memory,if you want to increase execution memory as you dont do caching then set the below configuration so that we can get 80% for execution memory.
+Now in unified area instead of having 50% for storage memory and 50% for execution memory, if you want to increase execution memory as you don't do caching then set the below configuration so that we can get 80% for execution memory.
 
-#spark.memory.stroageFraction = 0.2
+	#spark.memory.stroageFraction = 0.2 (from 50% to 20%)
 
 Using above settings as a part of spark-submit command,
 
@@ -7962,7 +7963,7 @@ program1.py
 Sort Aggregate Vs Hash Aggregate
 ================================
 
-Firstly ran boiler plate code, created orders_df by reading a file from path "/public/trendytech/retail_db/ordersnew"
+Firstly ran boiler plate code, create orders_df by reading a file from path "/public/trendytech/retail_db/ordersnew"
 
 Now our expectation is grouping the data based on customer_id, month from order_date column, number of orders and want to sort the output based on month.
 
@@ -8011,13 +8012,13 @@ This has taken 17 sec for execution
 Continuation of Sort Vs Hash Aggregate
 ======================================
 
-Query 2 has taken more than 1.2 min
+Query 2 has taken more than 1.2 min - Sort Aggregate
 
 SQL Flow
 --------
 Scan --> Sort --> SortAggregate --> Exchange/Shuffle --> Sort --> SortAggregate --> Exchange/Shuffle --> Sort --> OverwriteByExpression
 
-Query 4 has taken more than 15 sec
+Query 4 has taken more than 15 sec - Hash Aggregate
 
 SQL Flow
 --------
@@ -8026,11 +8027,11 @@ Scan --> HashAggregate --> Exchange/Shuffle --> HashAggregate --> Exchange/Shuff
 
 Q) Why Query 2 used Sort Aggregate and Query 4 used Hash Aggregate?
 
-If there are less number of distinct values / groupings and if we dont use immutable types like string then system will use Hash Aggregate otherwise it will go for Sort Aggregate.
+If there are less number of distinct values / groupings and if we don't use immutable types like string then system will use Hash Aggregate otherwise it will go for Sort Aggregate.
 
 Q) Why Query 4 which has Hash Aggregate ran faster than Query 2?
 
-How internally sort and hash aggregates happens?
+How internally sort and hash aggregate happens?
 -----------------------------------------------
 Sort Aggregate
 --------------
@@ -8047,7 +8048,7 @@ Input Data
 3 January
 1 January
 
-After sorting based on key as combiniation of customer_id, month_name  
+sorting based on key as combination of customer_id, month_name
 
 1 January
 1 January
@@ -8067,9 +8068,11 @@ Shuffled and goes for global aggregation
 
 Sorting itself a costly operations as it takes time, takes lot of execution memory
 
-To sort 1000 number even if we use best algorithm it takes 0(nlogn) time complexity = 1000 * 10 (log 1000) = 10000 operations
+To sort 1000 number even if we use best algorithm it takes O(nlogn) time complexity = 1000 * 10 (log 1000) = 10000 operations
 
-If double the number then time taken is more than double 
+If double the number then time taken is more than double operation
+
+Here it will sort and then do the aggregation so it will take more time.
 
 Hash Aggregation
 ----------------
@@ -8090,12 +8093,12 @@ Input Data
 Hash Table
 ----------
 
-Key			Value
-1 January 	 4
+Key	    Value
+1 January    4
 2 February   2
 3 January    1
 
-What happens here is, for every key entry there is a value 1 gets added in the Hash Table. If same key gets added 'n' times then 'n' will be the value for that key.
+What happens here is, for every new key enters there is a value 1 gets added in the Hash Table. If same key gets added 'n' times then 'n' will be the value for that key.
 
 So with this approach, we are iterating through the list only one time i.e. for 1000 values 1000 operations. 	
 
@@ -8104,29 +8107,29 @@ But in case of Sort Aggregate, firstly it will sort the data as per key order an
 &&&&&&&&&&&&&&&&
 
 Sort Aggregate - O(nlongn) 
-Hash Aggregate - O(n) - it requires some space as it creates Hash Table outside the JVM and takes memory from off-heap. So there is no Garbage Collection
+Hash Aggregate - O(n) - it requires some space as it creates Hash Table outside the JVM and takes memory from off-heap. So there is no Garbage collection.
 
 Incase of "Query 2" we used month_num as string and string is immutable '01' cannot be replaced,
 
-Key			Value
-1 January 	 1,'01' (string is immutable)
+Key		Value
+1 January 	1,'01' (string is immutable)
 
 But incase of "Query 4" we casted month_num as int and int is mutable 1 can be replaced,
 
-Key			Value
+Key		 Value
 1 January 	 2, 1
 
 
-Basically if there are less distinct values / less groupings and if we dont use immutable types then Hash Aggregate will takes place by default.
+Basically if there are less distinct values / less groupings and if we don't use immutable types then Hash Aggregate will takes place by default.
 
-But if we have very huge distinct values then Hash Table will be very big in size as it keeps each unique key due to which it requires more memory, so it will not be feesible for the system.
+But if we have very huge distinct values then Hash Table will be very big in size as it keeps each unique key due to which it requires more memory, so it will not be feasible for the system and proceed with Sort Aggregate.
 
 &&&&&&&&&&&&&&&&
 
-To get to know where system will use Sort Aggregate or Hash Aggregate
----------------------------------------------------------------------
+To get to know system will use Sort Aggregate or Hash Aggregate
+---------------------------------------------------------------
 
-By runnig the below query we can get the physical plan in that we can get to view,
+By running the below query we can get the physical plan in that we can get to view,
 
 #spark.sql(""" select customer_id, 
 			   date_format(order_date,'MMMM') as month_name, 
@@ -8154,11 +8157,12 @@ Various Plans
  
 Parsed Logical plan
 -------------------
-This will verify the correctness of the syntax (Error - Parse Exception) (This is considered as Unresolved Logical plan bcz spark does not know whether the table name or column names are present or not)
+This will verify the correctness of the syntax (Error - Parse Exception) (This is considered as Unresolved Logical plan because spark does not know whether the table name or column names are present or not)
 
 Analyzed Logical plan
 ---------------------
-This will verify whether the table name or column names are present or not in Catalog as it contains metadata (Error - Analysis Exception) (Resolved Logical plan)
+This will verify whether the table name or column names in the SQL query are present or not in Catalog as it contains metadata (Error - Analysis Exception Table or view not found) (Resolved Logical plan)
+It shows all the columns in a table along with their datatypes.
 
 Optimized Logical plan
 ----------------------
@@ -8174,7 +8178,9 @@ Physical plan
 -------------
 This will give details like which join strategy or aggregate strategy is opted/chosen by the system
 
-Basically multiple physical plans will get created based on various strategies (like join strategies or aggregation strategies) then it will check the "COST MODEL" for each of them and among them system will choose the best performing and less cost involved physical plan and code is generated for physical plan which is internal RDD code and this code is executed across the cluster.
+Basically multiple physical plans will get generated based on various strategies (like join strategies or aggregation strategies) then it will check the "COST MODEL" for each of them and among them system will choose the best performing and less cost involved physical plan and code is generated for physical plan which is internal RDD code and this code is executed across the cluster.
+
+Parsed Logical Plan and Analyzed Logical plan will look similar
 
 To verify the above plans lets execute SQL query
 ------------------------------------------------
@@ -8199,14 +8205,1371 @@ orders_1gb.csv customers
 Catalyst Optimizer
 ==================
 
-This works are Optimized Logical Plan level.
+This works at Optimized Logical Plan level.
 
 Optimization happening with the help of Catalyst Optimizer where some set of predefined rules are configured.
 
 When we write code with using dataframe or spark sql it goes through the Catalyst Optimizer, but not incase if we write code in RDD.
 
-You can add your own rules also along with the existing rules for this we are using "spark 2 - scala"
+You can add your own rules also along with the existing rules for this we are using "spark 2 - Scala"
 
-In spark 2 - scala, no need to write and execute the Boiler Plate code as sparkSession is already available.
+In spark 2 - Scala, no need to write and execute the Boiler Plate code as sparkSession is already available.
 
 We can add a rule i.e. in case of multiplication left * right if right side is 1 then ignore the multiplication...
+
+
+
+File Formats and Compression Techniques
+=======================================
+
+Row Based and Column Based File Formats
+=======================================
+
+Fundamental question arises when designing a solution architecture for Bigdata - How my data will be stored in the backend i.e. which file format and which compression technique we need to use?
+
+1) File Formats 
+2) Compression Techniques
+
+Why do we need to have different file formats is because of below 3 reasons>
+
+1. We want to save storage i.e. storing the data in such a way that consumes less space
+2. We want faster processing 
+3. We want I/O operations to take less time (this will happen when data is less or data is stored in compressed format)
+
+There are lot of choices available for file format
+
+-> some file formats gives faster read
+-> some file formats gives faster write
+-> Good file formats should be splitable
+-> Good file formats should provide schema evolution support
+-> Good file formats should support advanced compression techniques
+-> most compatible format
+
+Basically we need to know where to use which file format i.e. parquet is better for Spark, orc is better for Hive
+
+File formats have been divided into 2 broad categories:-
+------------------------------------------------------
+1) Row Based File Formats ---> Data is stored on the disk row-by-row manner
+
+-> writing is easy, faster writes
+-> In this file format, when you want to read subset of columns then you have to read the entire row. 
+   #select customer_id, order_id from orders
+-> Reading a subset of columns is not efficient as it will be time consuming
+-> Less compression this is because we will have different datatypes in a sequence
+-> Difficult to read, slower reads
+
+2) Column Based File Formats ---> All the column 1 values are stored together in a sequence and followed by other columns vslurd, in this way data gets stored on the disk
+
+-> when you want to read certain columns from the table, the reading will be faster as we can skip some of the columns.
+-> Efficient reads, slower writes as we are writing the data on different places on disk as each column values will be in separate sequence.
+-> Very good compression this is because each column values will be together in a sequence and they are of same datatype. 
+
+Write Once Read Many - Column Based Storage Format
+Write Many Read Once/Less - Row Based Storage Format
+
+Read all the columns - Row Based Storage Format
+Read subset of columns many times - Column Based Storage Format
+
+
+Continuation of File Formats
+============================
+
+Text file formats
+-----------------
+
+For general purpose we practise with text files which are human readable but not recommended in PROD environment
+
+csv - raw files
+
+XML, json - slight structure
+
+csv - everything is stored as a text i.e. string
+
+80192930 - "string" 16 bytes (8 * 2 bytes for each digit)
+80192930 - "integer" 4 bytes
+
+So text files will take lot of storage since everything is stored as string/text.
+
+When we store an integer as a string, then we need to cast the string as int to perform operations like add, sub, multiply, divide. This casting/conversion will take time.
+
+So processing text files will be time taking because of type conversions, data will be huge and I/O operations will also take lot of time.
+
+When we talk about csv file format we need to consider below things,
+
+=> storage (more space)
+=> processing (slow and takes lot of time)
+=> I/O (lot of I/O will be involved which takes more time)
+=> CSV is splitable
+
+XML & Json
+----------
+=> Takes more storage than csv because column names will get repeated for each and every row
+=> Not splitable (won't get parallelism)
+
+=> If we write data in csv format it takes 128 mb for each partition, the same data will take 269 mb in case of json format.
+
+If json is in below format (line by line) it is splitable,
+
+{"order_id":1,"order_date":"21-10-1998","customer_id":1234,"order_status":"CLOSED"}
+{"order_id":2,"order_date":"21-11-1999","customer_id":4234,"order_status":"COMPLETE"}
+
+If json data is in multiline format it is splitable, array of json elements
+
+[{"order_id":1,"order_date":"21-10-1998","customer_id":1234,"order_status":"CLOSED"},{"order_id":2,"order_date":"21-11-1999","customer_id":4234,"order_status":"COMPLETE"}, {"order_id":3,"order_date":"29-10-1998","customer_id":1934,"order_status":"PENDING"}
+
+While reading the file having above multiline json data,
+
+#orders_json_ml_df = spark.read \
+		.format("json") \
+		.option("multiline", True) \
+		.load("/public/trendytech/datasets/json_sample_multiline")
+
+#orders_json_ml_df.show() --> we can view the data
+
+#orders_json_ml_df.rdd.getNumPartitions() --> 1 because file size is 6 mb
+
+To decrease the maxPartitionBytes
+---------------------------------
+#spark.conf.get("spark.sql.files.maxPartitionBytes") => '134217728b' = 128 Mb (By Default)
+
+#spark.conf.set("spark.sql.files.maxPartitionBytes","1342177b")  i.e. 1342177 / (1024 * 1024) = 1.28 mb
+
+Even after changing the partition bytes setting we will get 1 partition only because "multiline json" file is "not splitable"
+
+#orders_json_ml_df.rdd.getNumPartitions() --> 1
+
+So these text file formats are not recommended for Bigdata in PROD environment as they don't give performance, bulky (takes storage), increase I/O and others.
+
+
+Specialized File Formats - Parquet | Avro | ORC
+===============================================
+
+In case of spark, "parquet" is the best choice. ORC (optimized row columnar) is similar to Parquet.
+
+Avro - row based file format
+
+parquet, orc - column based file format
+
+Avro - general purpose
+
+ORC - Hive
+
+parquet - Spark
+
+all the above file formats are splitable, so they are compatible for Bigdata as we need to get parallelism for better performance.
+all the above file formats support schema evolution to good extent.
+all the above file formats works perfectly fine with any kind of compression techniques like gZip, snappy.
+when working with text files (csv, xml, json) we are restricted to use certain compression techniques only.
+
+we no need to tell which compression technique that we have used like (lzo / snappy)
+
+In all (Parquet | Avro | ORC) these file formats along with data the metadata is also embedded, the compression codec is also mentioned in the metadata.
+
+schema evolution
+----------------
+Most important in case of PROD scenario.
+
+Schema evolution means a table or file that can handle changes to its structure over time without breaking existing data or the queries that read it.
+
+Schema evolution means enhancing the schema over time based on customer requirements.
+
+Lets consider that we have orders table with 4 columns today,
+
+orders_id	order_data	customer_id	order_status
+
+for suppose customer added one more column called "order_amount" then the file format should be able to accept and add it without issues
+
+orders_id	order_data	customer_id	order_status	order_amount
+
+AVRO is row based -
+
+=> it supports faster write and slower read
+=> schema for AVRO is stored along with data, self describing
+=> compression codec will be mentioned in the metadata
+=> AVRO is general purpose file format
+=> supports schema evolution (add new column, remove old column, rename existing column)
+=> AVRO can be best fit for storing data in landing zone of datalake
+=> splitable
+
+What is my use-case where can I use AVRO?
+----------------------------------------
+
+Lets consider that we are bringing data to landing zone in Datalake. We want to dump our data into Azure ADLS Gen2 as it is with all the columns. So in such landing zone we can bring data in AVRO format because when we do ETL we would read all the columns and then we can do transformations and create some new columns based on the existing columns.
+
+when we have written the data from CSV format (128 mb) into Avro format (31.1 mb)
+
+While trying to read the data in AVRO file format in order to create a dataframe it will throw below error:-
+
+Error:- AnalysisException: Failed to find data source: avro. AVRO is built-in but external data source module since spark 2.4.
+Please deploy the applications as per the deployment section of "Apache Avro Data Source Guide"
+
+--> If we try running all the steps in a program file by giving some dependencies it will get executed by using below command,
+
+	#spark3-submit --packages org.apache.spark:spark-avro_2.11:2.4.4 programme_avro.py
+
+once we try to read the Avro file to create the dataframe, returns 3 partitions as each file is 31.1 mb.
+
+=> When we open the file it will contain "metadata in json format" and "data in binary format which is not readable, quite efficient and takes less storage" and "compression technique - snappy" and "file format = avro.codec"
+
+Mostly AVRO file format is used when sending data activity, Example:- Kafka streaming job as it creates file and that file is put in certain folder in lading zone of datalake where every day we will get new file with new columns. So Avro file format can handle the change in the structure and merge the schema. Also for ETL activities we will work all the columns so it is easy to read and it gives faster write because it is row based file format.
+
+
+Continuation of Specialized File Formats
+========================================
+
+ORC and Parquet
+---------------
+=> column based file formats
+=> not efficient for writing
+=> faster reads i.e. optimized for reads
+=> highly efficient storge i.e. Very good compression because each column with same datatypes will be stored together in a sequence so better compression techniques can be used
+=> ORC best fits with Hive and Parquet best fits with spark
+
+We can get some lightweight compression techniques:-
+
+1) Dictionary encoding
+2) Bit packing
+3) Delta encoding
+4) Run length encoding
+
+apart from above we can get generalized compressions like snappy, lzo, gZip, bzip2
+
+Dictionary Encoding
+===================
+-> Let us consider that we have 1 Million records - 50 different states
+
+-> It will create a dictionary for those 50 different states, so we will have 50 entries. This is just like creating a DIM table and mapping with fact table.
+
+[Andhra Pradesh, 1]
+[Tamil Nadu, 2]
+[Karnataka, 3]
+.
+.
+Instead of entering the state names 1 Million times, we can replace it with integer that we have mapped with the corresponding state name. So that we can reduce the storage.
+
+Bit Packing
+===========
+Let us consider that we have created a dictionary with 50 entries and mapped each country with bits instead of integer.
+
+   16 8 4 2 1
+    1 0 0 0 1
+ 
+Basically 4 bytes for an integer - 32 bits 
+
+"The Democratic Republic Of Congo" - In case of integer 17 takes (4 bytes-32 bits) - In case of bits 10001 will take (5 bits < 1 byte = 8 bits)
+
+Combination of Dictionary Encoding + Bit Packing is a best combination so that we can reduce more space.
+
+Delta Encoding
+==============
+
+Let us consider that we have a timestamp
+
+12:49:00 00:00:00
+12:49:01 00:00:00
+12:49:02 00:00:00
+
+what it will do it
+
+12:49:00 00:00:00 => base  
+1		  => Delta (time difference between base and next timestamp which is considered as "Delta")
+2
+
+Because of delta it will take less space.
+
+Run Length Encoding
+===================
+
+for example if there is string in a column "sssssghhhhqnnnnnn" it will be stored as "s4g1h5q1n7" to reduce the storage space.
+
+Let us consider that we have a column with 1 Million values, but all the values are 0.
+
+We can just store 2 numbers as (0,1000000)
+
+&&&&&&&
+
+For 1 Tb of data stored in S3 bucket,
+parquet takes 87% less space and queries run 34x faster compared to csv. because of lightweight and general compression techniques.
+ORC takes lesser space compared to parquet becuase of more compression ratio in ORC.
+
+&&&&&&&
+
+***** Basically if we verify the content of the parquet/orc file, metadata will be available at the end in json format and file type is visible at the start (PAR1/ORC) *****
+
+-> When creating a dataframe by reading a parquet/ORC format file no need to mention schema as it is available by default in the file. So it is called as self-describing data.
+
+=> To know more details about the parquet file, run the below command to get metadata related details.
+
+	#parquet-tools meta file_path
+
+you will get details like metadata details actual size of the file, compressed file size, compression ratio and what are the lightweight compression techniques used.
+
+when we create a dataframe by reading csv file of size 128 mb and when we try to write it as Avro size is reduced to 31 Mb and when we try to write it as parquet size is reduced to 13.5 Mb and when we try to write it as ORC size is reduced to 7.1 Mb.
+
+csv - 128 mb block size
+Avro - 31 mb
+parquet - 13.5 mb
+orc - 7.1 mb
+
+Why Queries run fast?
+--------------------
+
+--> As we have less I/O cost because of less storage queries will run faster
+
+header - PAR1 (indicates the file format)
+
+body - row groups --> each row group divided into column chunks --> each column chunk divided into pages
+
+footer - metadata (stored in json format)
+
+=> Let us consider that we have a folder with 4 parquet files
+
+1 file - 500 mb - 80000 rows - divided into 4 row groups (128 mb) - column chunks - pages (1 mb)
+
+1st row group - 20000
+column chunk1 - order_id --> divided into multiple pages - 1 mb (if we have 20 mb of column chunk then 20 pages will be created, which hold actual data with some metadata) each page contains min & max order_id and total_count
+column chunk2 - order_date
+column chunk3 - customer_id
+column chunk4 - order_status
+
+(column chunks = no.of columns, so each column in table will have 1 column chunk in row group)
+
+2nd row group - 20000
+
+3rd row group - 20000
+
+4th row group - 20000
+
+overall structure
+-----------------
+
+parquet file --> row groups (128 mb by default but configurable) --> column chunks --> page (1 mb)
+		 metadata						    	       metadata
+
+What is the role of metadata?
+----------------------------
+row group 1 - 20000 records 
+min order_id 28 
+max order_id 20011
+
+If we run the query #select * from orders where order_id = 14
+
+Then system can skip the row group 1 (20000 records) by working as index. Basically help you to skip the data by acting as predicate pushdown.
+
+for example if we run this query #select * from orders where order_id = 45
+
+now the system can skip other pages in the row group 1 by using the page level metadata.
+
+This is the reason why we have metadata at "Row Group" level (to avoid bigger chunks) and "Page" level (to avoid smaller chunks)
+
+we basically have predicate pushdown and column pushdown 
+-------------------------------------------------------- 
+predicate pushdown - applying the filter at initial stage & skipping the not required data either at "row group" or "page" levels
+
+column pushdown - skipping unnecessary columns and getting data from required columns
+
+when we run the query #select customer_id, order_id, order_status from orders
+
+Because of filtering the data upfront queries will run faster
+
+column & predicate pushdown - use case
+--------------------------------------
+
+AWS - Athena
+Azure - Synapse Serverless
+
+Both of them are serverless services, so no cluster is required and they are charged for the amount of data scanned. (1 TB of data scanned - $5). So we need column and predicate pushdown to scan less amount of data by avoiding unnecessary data.
+
+
+
+Schema Evolution
+================
+
+Schema evolution means a table or file format that can handle changes to its structure over time without breaking existing data or the queries that read it. It is very useful incase of PROD environment.
+
+Let us consider that we have a "input" folder where we will get files on every day basis.
+
+Day 1 - orders1.csv
+order_id long, order_date date
+
+Day 5 - orders2.csv
+order_id long, order_date date, customer_id long
+
+Day 10 - orders3.csv
+order_id long, order_date date, customer_id long, order_status string
+
+when we try to read the folder instead of individual files, then it will read all the files in the "input" folder. If schema evolution is enabled then it will consider the schema which is having all the columns covered in it and will return NULL for those columns which are not present in other files and merge the data from those files with the file having all the columns covered.
+
+Scenario:-
+--------
+Lets create a dataframe "orders_df" by reading a file from "/public/trendytech/datasets/parquet-schema-evol-demo/csv/orders1.csv" and created orders_schema.
+
+Now lets write the data to "/public/trendytech/datasets/parquet-schema-evol-demo/parquet" folder in parquet format.
+
+Now lets read the data from "/public/trendytech/datasets/parquet-schema-evol-demo/parquet" folder and create orders_parquet_df dataframe.
+
+Let create a dataframe "orders_df" by reading a file from "/public/trendytech/datasets/parquet-schema-evol-demo/csv/orders1.csv" and update the orders_schema as we have "customer_id" in it.
+
+Now lets write the data to "/public/trendytech/datasets/parquet-schema-evol-demo/parquet" folder in parquet format by appending new file data with existing file data.
+
+Now lets read the data from "/public/trendytech/datasets/parquet-schema-evol-demo/parquet" folder having 2 parquet files and create orders_parquet_df dataframe.
+
+If we run #orders_parquet_df.show() then it will show the results only for order_id , order_date columns as "Scheme Evolution is by default not enabled" but our expectation it the we will see order_id , order_date, customer_id for new file and null as value for existing data.
+
+Schema evolution is by default not enabled because it is additional overhead to the system.
+
+To turn on the schema evolution
+-------------------------------
+
+we need to enable it while creating the dataframe,
+
+#orders_merged_df = spark.read \
+.option("mergeSchema", True) \
+.load("/public/trendytech/datasets/parquet-schema-evol-demo/parquet")
+
+=> Better to use this only when you expect schema changes, because system has to do background check i.e. comparing the schemas and merge.
+
+=> If the datatype changes for the same column when we try to merge another file then it will throw error.
+
+Error:- Failed to merge incompatible datatypes int and bigint (long).
+
+Avro gives better schema evolution and we need to verify schema evolution for Avro (using spark3-submit) and ORC.
+
+
+Compression Techniques
+======================
+
+In general 3 copies of data gets stored in Datalake. In order to have redundancy and to avoid data loss.
+
+If we have 1 Tb of file, if we compress it to 200 Gb - compressed
+
+=> we want to save storage space
+=> we want to reduce the I/O cost
+
+In general, compression comes with some additional cost.
+
+It requires some CPU cycles i.e. Compute Units + time (to compress and un-compress the data)
+
+4 compression techniques
+------------------------
+1) Snappy  
+- Optimized for speed and gives moderate level of compression (Default compression technique for parquet and orc) 
+- snappy when used with csv or text file format it is not splitable.
+- snappy by default is not splitable.
+- orc, Avro, parquet - container based file formats so that it can be splitable.
+
+2) lzo 
+- Optimized for speed just like snappy and gives moderate level of compression ratio
+- It requires a separate license as it is not generally distributed along with Hadoop i.e. does not comes with Hadoop.
+- It is splitable, even when used with csv or text file formats it is splitable.
+
+3) gzip 
+- provides good compression ratio so that slow in compression/processing  
+- It is not splitable, so we should use with container based file formats like (orc, Avro, parquet).
+- gzip provides ~2.5 times more compression compared to snappy.
+- If we have 1 Gb file -> if we perform gzip compression -> it becomes 100 mb (so 1 partition as default block size is 128 mb) -> 1 task will be executed so job will take time to complete.
+- so we need to reduce the partition/block size in order to get parallelism and to avoid wasting the resources.
+
+4) bzip2 
+- optimized for storage and provides very good compression ratio.
+- super slow in terms of processing
+- by default it is splitable
+- bzip2 compress 9% better than gzip, but it makes things 10 times slower than gzip.
+
+2 types of compressions:-
+-----------------------
+=> some of the compression techniques are good at speed i.e. faster compression and faster un-compress
+=> some of the compression techniques are good at providing better compression ratio
+
+***** Speed and Compression ratio are inversely proportional because for better compression ratio, more complex algorithms and more CPU cycles are required so that it takes more time *****
+
+In general for Bigdata purpose, we require faster speed for compression with moderate level of compression ratio.
+High compression ratio will take time so speed will be low, this is for archival of data.
+
+----------------------------------------------------------------
+	compression-ratio       speed	     splitable
+----------------------------------------------------------------
+snappy   moderate		fast	        NO
+
+lzo      moderate		fast            YES
+
+gzip	 good			moderate        NO
+
+bzip2    very good 		slow       	YES
+----------------------------------------------------------------
+
+csv raw 	 - 1.1 Gb (9 partitions)
+csv + snappy 	 - 313.9 mb (1 partition) Not Splitable
+csv + gzip	 - 168.5 mb (1 partition) Not Splitable
+csv + bzip2	 - 139 mb (2 partitions)  Splitable
+parquet + snappy - 109.8 mb (2 partitions) Splitable
+parquet + gzip	 - 101.6 mb (1 partition) Splitable.
+parquet + bzip2	 - Not Working in this cluster
+orc + lzo	 - 52 mb (2 partitions) Splitable
+orc + snappy	 - 59 mb (2 partitions) Splitable
+
+1)
+Lets create orders_schema and create orders_df dataframe.
+
+-> Now while writing the dataframe to disk using "snappy" compression, I want to write only 1 file that can be done using below command,
+
+#orders_df.coalesce(1) \
+.write \
+.format("csv") \
+.option("compression", "snappy") \
+.mode("overwrite") \
+.option("path", "/public/trendytech/datasets/compression-techniques-demo/csv-snappy")
+.save()
+
+-> the file size in the above path "/public/trendytech/datasets/compression-techniques-demo/csv-snappy" becomes 313.9 mb
+
+-> Now if we create a dataframe "orders_csv_snappy_df" by reading the file from the path "/public/trendytech/datasets/compression-techniques-demo/csv-snappy" it will give 1 partition as it is not splitable.
+
+#orders_csv_snappy_df.rdd.getNumPartitions() => 1
+
+2) 
+-> Now we compress the same 1.1 Gb file using gzip, 
+
+#orders_df.coalesce(1) \
+.write \
+.format("csv") \
+.option("compression", "gzip") \
+.mode("overwrite") \
+.option("path", "/public/trendytech/datasets/compression-techniques-demo/csv-gzip")
+.save()
+
+-> the file size in the above path "/public/trendytech/datasets/compression-techniques-demo/csv-gzip" becomes 168.5 mb
+
+Now if we create a dataframe "orders_csv_snappy_df" by reading the file from the path "/public/trendytech/datasets/compression-techniques-demo/csv-gzip" it will give 1 partition as it is not splitable.
+
+3) 
+-> Now we compress the same 1.1 Gb file using bzip2, 
+
+#orders_df.coalesce(1) \
+.write \
+.format("csv") \
+.option("compression", "bzip2") \
+.mode("overwrite") \
+.option("path", "/public/trendytech/datasets/compression-techniques-demo/csv-bzip2")
+.save()
+
+-> the file size in the above path "/public/trendytech/datasets/compression-techniques-demo/csv-bzip2" becomes 139 mb
+
+-> Now if we create a dataframe "orders_csv_snappy_df" by reading the file from the path "/public/trendytech/datasets/compression-techniques-demo/csv-bzip2" it will give 2 partition as it is splitable.
+
+4) 
+-> Lets create orders_schema and create orders_df dataframe.
+-> Now while writing the dataframe to disk using "snappy" compression, I want to write only 1 file that can be done using below command,
+
+#orders_df.coalesce(1) \
+.write \
+.format("parquet") \
+.option("compression", "snappy") \
+.mode("overwrite") \
+.option("path", "/public/trendytech/datasets/compression-techniques-demo/parquet-snappy")
+.save()
+
+-> the file size in the above path "/public/trendytech/datasets/compression-techniques-demo/parquet-snappy" becomes 109.8 mb
+
+-> Now if we create a dataframe "orders_csv_snappy_df" by reading the file from the path "/public/trendytech/datasets/compression-techniques-demo/parquet-snappy" it will give 2 partitions as it is splitable.
+
+#orders_csv_snappy_df.rdd.getNumPartitions() => 2 (Default)
+
+2) 
+Now we compress the same 1.1 Gb file using gzip, 
+
+#orders_df.coalesce(1) \
+.write \
+.format("parquet") \
+.option("compression", "gzip") \
+.mode("overwrite") \
+.option("path", "/public/trendytech/datasets/compression-techniques-demo/parquet-gzip")
+.save()
+
+the file size in the above path "/public/trendytech/datasets/compression-techniques-demo/parquet-gzip" becomes 101.6 mb
+
+Now if we create a dataframe "orders_csv_snappy_df" by reading the file from the path "/public/trendytech/datasets/compression-techniques-demo/parquet-gzip" it will give 2 partitions as it is splitable.
+
+3) 
+parquet + bzip2 not working
+
+***** Combination of good file format with good compression technique will save a lot storage space, I/O cost and time *****
+
+
+Milestone 1 : Apache Spark Project Part 1
+=========================================
+Key Elements of a Project
+=========================
+
+Project 
+   - easy (write pyspark code used in your project like transformations, performance tuning, how to load data to dataframe)
+   - hard
+	=> to explain about a realistic project idea (problem statement) based on your domain (banking, retail, health care, insurance, sales, finance)
+	=> how does agile methodology works
+	   - how long your sprint is
+	   - how exactly tasks are divided into story points
+	   - how story points are given  
+        => how do you deploy your code - CI/CD part (dev, stage, prod)
+	=> as part of cleaning what all you did
+	   - handling null values
+	   - dealing with duplicates
+ 	   - handling missing values
+	   - changing the datatypes
+	=> how did you do unit testing (pytest framework) & how did you write test cases
+	=> what transformations did you use as part of your project
+	=> SCD (slowly changing dimensions)
+	=> how did you do the estimation of resources required for your project
+	   - executors number, size
+	=> what infrastructure you have used for your project? cloud / on-premise
+	   - which cloud you have used
+	   - on-premise which big data distribution you have used
+	=> how much data you deal with on day-to-day basis
+	=> what is the role in your big data project
+	=> what is the size of your cluster
+
+The Hard part is good problem statement + process that is followed
+
+
+Example Problem Statements
+==========================
+
+Project - customer 360
+======================
+1. Reporting 
+
+cisco have sales executives they will go and contact with Walmart customers
+
+cisco is trying to sell telepresence system to Walmart
+
+Walmart has informed that we bought the routers from you but they are not installed till now.
+
+We already raised a P1 ticket regarding this and it is pending since long time
+
+ucrm cases - fictional tickets
+
+tac cases - technical tickets
+
+other datasets
+
+We basically build a report based on these details to have complete details about customer.
+
+Databases / Raw files --> Ingestion --> Datalake --> processed using spark --> Database/DWH/NoSQL (Serving Layer)
+
+we could have run the sql queries directly on the Database by connecting to a reporting tool like power bi, tableau instead of involving the bigdata technologies.
+
+But In General database is used for handling day to day transactions like Adding new entries, updating customers purchase details etc. when we run that complex queries directly on the database then it may get overburdened with processing/crunching of data and even gets slow down to handle day to day transactions.
+
+So we brought the data from Database to Datalake like HDFS using Ingestion framework and the processed data will be kept in DB/DWH/NoSQL DB (Serving Layer) to connect with Visualization Tool.
+
+Report will get generated daily and sales agent will get to see recent customers details.
+
+
+2. MDM (Master Data Management)
+
+Many orgs maintains a master copy called MDM / single source of truth... It will have latest data.
+
+Let us consider we have data related to 
+
+- customer
+- employees
+- product
+- vendor
+- location
+- reference 
+
+for ex: Sandeep has purchased MacBook 15 Air in Mall of Asia Bangalore at 11 AM on March 14th 2027 at $1299 (1.3L)
+
+customer - Sandeep
+product - MacBook 15 Air
+location - Bangalore
+vendor - Apple Store
+reference data (1$ = ?rupees)
+
+Data which do not change often considered as a part of Master Data (customer, product, location, vendor)
+
+Transactional data - 1$ = 100Rupees, 11 AM (time), 14th March (date) 
+
+Here we are developing a MDM system and adding few entities to it.
+
+Multiple Sources --> cleaning the data --> transform --> load it to centralized repository
+
+Centralized repository is the place where we have latest data and all teams can make use of it.
+
+MDM (Master Data Management) - your company has MDM 
+
+centralized repository of most accurate and latest data.
+
+Using this data we will develop reports to understand the customers churn (i.e. how many customers left the bank and why)
+
+3. Finance 
+
+Company - Lending Club (Corporate Bonds)
+
+It will have data of borrowers (who wants money) investors (who are ready to give money) and company will take some % from the transactions that they perform as a part of platform fee.
+
+Analyze the risk factor - Verify borrowers salary, 3 months pay slip, whether they own house or not, whether they have defaulted previous loans.
+
+If risk factor is high they may reject the loan or give the loan at very high interest % and decide what might be the amount can be given as loan
+
+4. Co-brand cards (Banking)
+
+Airtel Axis Bank Credit Card - Airtel = Vendor - Axis = Bank
+SBI Vistara Card
+
+Analyse the data - based on that give discounts, longue facilities and others
+
+5. Health care
+
+Improve patient outcomes and reduce patient re-admissions through predictive analytics
+
+Electronic Health Records - patient history from hospital, treatment suggested and treatment outcomes
+Data from wearable devices - fitbit, apple watch 
+genomics data - personalized treatment based on genetics
+Social Media - patient feedback, experience and sentiments
+
+Data Cleaning - missing values, handling outliers and fixing data related error
+Data transformations
+
+6. Anaplan for sales (Data Modeling tool)
+
+This is basically to empower the org by helping the sales leaders to make better decisions to make customer to take their services/products.
+
+
+Agile Methodology
+=================
+
+If you are a developer, how do you get tasks to work on?
+
+Agile & Waterfall
+=================
+Big project - 6 Months 
+
+In case of waterfall, we need to complete the project step by step in 6 months starting from requirements gathering. By the end of project completion, customers requirements may change.
+
+In case of Agile, we will do development in incremental manner. 
+
+Agile - Sprints (1 week/ 2 weeks)
+
+10 sprints - 20 weeks - project completion
+
+Basically after 2 weeks (1st sprint) we develop somethings and give demo related to those features. Take the feedback from customers and proceed further based on their feedback. We develop the project in incremental manner.
+
+As a developer, stories will get assigned to you in order to perform the task. Each story will have story points like (1,3,5,8,...).
+1 - few hours
+2 - 1 day
+3 - 2 days
+5 - 3-4 days
+
+Story 
+-----
+1. can you implement logging for this project - 2 points
+2. can you bring customers data to datalake - 3 points
+
+Hierarchy:-
+---------
+Initiative (project) --> Epics --> Stories --> tasks --> sub-tasks
+
+Initiative - wholes project, having multiple epics and stories.
+Epic - Group of stories based on one theme
+Story - On which a developer works. If a story is big it is divided into tasks and subtasks 
+
+Stories for Data Engineer Project
+---------------------------------
+
+Data Storage - create a datalake to store raw, cleaned and processed data for future analysis.
+
+Data Ingestion - create a scheduled job to extract data from external database and load it into the datalake.
+
+Data Transformation - create a data transformation pipeline to clean and standardize incoming customers data. Enrich the data with additional attributes.
+
+Data Processing - Design and implement a batch pipeline to aggregate monthly sales data.
+
+Real Time Data - create a real time streaming pipeline for monitoring website traffic
+
+Data Quality & Validation - Implement automated data validation checks to ensure the integrity or correctness of incoming data. 
+i.e. col1 should not have more than 1% null values then we should not accept the data, column datatype checking and others.
+
+Data Documentation - Document the data schemas for customers database to facilitate data analysis. Maintain up to data documentation for ETL processes.
+
+Testing - write unit tests for data transformation function to ensure that logic is correct.
+
+Performance optimization - fine tune the jobs to improve resource utilization and minimize processing time.
+
+Deployment & Scaling - set up automated deployment pipelines for data processing jobs to streamline deployment to production.
+Design an auto scaling infrastructure to handle increased data volumes during peak hours.
+
+
+More on Agile Methodology
+=========================
+
+Sprint - 2 weeks
+
+SCRUM (a project management technique to deliver a project in agile manner)
+
+There are 4 different roles or types of people in project:-
+1. Product Owner (Project Manager)
+2. SCRUM (plays a role of driving the meetings and acts as a co-ordinator)
+3. Developer
+4. Stakeholders (not a part of scrum team)
+
+Whenever a project comes...
+
+Lending Club - Risk Analysis (They lend money to customer by taking the customers info and analyze the risk)
+
+epic 1 - Developing a quick prototype (ingestion, cleaning, processing)
+epic 2 - Make it production ready (configure the pipelines with parameters, implement logging)
+epic 3 - improve performance (broadcastjoin, hash aggregate)
+
+product owner is responsible for creating the backlogs. In order to do this product owner interacts with architects, senior dev and others and comes up with stories and adds them as a part of backlogs.
+
+1. Sprint Planning - The Product Owner brings the product backlogs to discuss with the dev team. And adds all the required information in the product backlogs for estimation. Then decide the story points to each backlog based on the amount of effort to be put for each story and allocated to the people.
+
+Dev team, Scrum Master, Product Owner will be a part of this meeting...
+
+At the beginning of each sprint this meeting will be conducted.
+
+2. Daily Stand-up - To discuss the blockers in the stories. Status update and further plan.
+
+Dev team, Scrum Master, Product Owner (optional)
+
+3. Sprint Review - Showcase the teams completed work in that sprint, provides demo and gather feedback.
+
+Dev team, Scrum Master, Product Owner, Stakeholders (management, customers)...
+
+4. Sprint Retrospection - What to continue, what to be added and what to stop.
+
+Dev team, Scrum Master, Product Owner
+
+
+Lending Club Project Introduction
+=================================
+
+Banking/Finance Domain Project - PySpark
+
+In this we discuss about money lending institutions, traditional lending institutions - Banks, Alternate lending institutions - Lending Club, Zest Money, Lendbox etc... 
+
+2 ways of lending
+-----------------
+- institute gives the loan --> borrower and institute
+- peer to peer lending --> borrower and investor 
+  pros  
+  - less paper work, long term loan, low credit score, quick process.
+  cons
+  - high interest rate, risky for investors
+
+Investors may get 6% - 36 % interest annually and 36-60 months repayment
+
+***** In this project we are discussing about peer to peer lending *****
+
+If our client is Lending club, we will get data from them and data engineering team has to clean it, process it and give it back in such a way that can be used/consumed by data analytics team.
+
+If you work for Lending club, then your company has to approve or reject the loan based on the application. In this case data engineer team has to clean the data so that other teams can use it and also DE team has to analyse the risk score based on which company will decide whether to approve or reject the loan.
+
+Lending Club Data - 1.7 Gb 1 csv file, 118 columns, 2M+ records
+
+We divided 1 consolidated file into 4 files,
+
+Customers_data (borrowers details)
+
+loans_data
+
+loan_repaymants - Extension of loans_data
+
+loan_defaulters
+
+
+
+Lending Club Project Continuation
+=================================
+
+In our current dataset, member_id (customer_id / borrower_id) is "NULL". 
+
+So in this case we are going to make use of "Hash Function"
+if these column (emp_title, emp_length, home_ownership, annual_inc, zip_code, add_state, grade, sub_grade & verification_status) values gets repeated then we need to generate same "Hash Code" using "sha2"
+
+sha2
+
+Input
+=====
+emp_title - Software Engineer
+emp_length - 7.2 Years 
+home_ownership - Own 
+annual_inc - 175000 
+zip_code - 567xx 
+add_state - NY 
+grade - A 
+sub_grade - A 
+verification_status - Approved
+
+Output
+======
+a unique value (32 characters)
+
+=> created raw_df by reading a file from "/user/itv028185/lendingclub/accepted_2007_to_2018Q4.csv" and created spark sql table "lending_club_data" 
+
+#from pyspark.sql.functions import sha2, concat_ws
+
+#new_df = raw_df.withColumn("name_sha2",sha2(concat_ws("||",*["emp_title", "emp_length", "home_ownership", "annual_inc", "zip_code", "add_state", "grade", "sub_grade", "verification_status"]),256)) --> going to generate Hash Code for all mentioned columns - 256 bits
+
+#new_df.createOrReplaceTempView("new_table")
+
+#spark.sql("select count(*) from new_table") ==> 2260701
+
+#spark.sql("select count(distinct(name_sha2)) from new_table") ==> 2257384 (unique borrowers/customers)
+
+To find out how many customers has taken loans multiple times:-
+-------------------------------------------------------------
+#spark.sql("select name_sh2, count(*) from new_table group by name_sha2 where count(*)>1") 
+
+To load the required columns for customers into a single file using repartition:-
+-------------------------------------------------------------------------------
+#spark.sql(""" select name_sha2 as member_id, emp_title, emp_length, home_ownership, annual_inc, zip_code, add_state, grade, sub_grade, verification_status from new_table""").repartition(1).write \
+.option("header", True) \
+.format("csv") \
+.mode("overwrite") \
+.option("path","/user/itv028185/lendingclubproject/raw/customers_data_csv") \
+.save() => 347.4 mb
+
+=> create "customer_df" by reading the file from "/user/itv028185/lendingclubproject/raw/customers_data_csv" and verify the data.
+
+Now lets create loans_data table,
+#spark.sql(""" select id as loan_id, name_sha2 as member_id, loan_amount, funded_amnt, term, int_rate, installment, issue_d, loan_status, purpose, title from new_table""").repartition(1).write \
+.option("header", True) \
+.format("csv") \
+.mode("overwrite") \
+.option("path","/user/itv028185/lendingclubproject/raw/loan_data_csv") \
+.save() => 357.2 mb
+
+=> create "loans_df" by reading the file from "/user/itv028185/lendingclubproject/raw/loan_data_csv" and verify the data.
+
+Now lets create loan_repaymants table,
+#spark.sql(""" select id as loan_id, total_rec_prncp, total_rec_int, total_rec_late_fee, total_pymnt, last_pymnt_amnt, last_pymnt_d, next_pymnt_d from new_table""").repartition(1).write \
+.option("header", True) \
+.format("csv") \
+.mode("overwrite") \
+.option("path","/user/itv028185/lendingclubproject/raw/loan_repaymants_data_csv") \
+.save() -
+
+=> create "loan_repayments_df" by reading the file from "/user/itv028185/lendingclubproject/raw/loan_repaymants_data_csv" and verify the data.
+
+Now lets create loan_defaulters table,
+#spark.sql(""" select name_sha2 as member_id, deling_2yrs, deling_amnt, pub_rec, pub_rec_bankruptcies, inq_last_6mnths, total_rec_late_fee, mnths_since_last_deling, mnths_since_last_record from new_table""").repartition(1).write \
+.option("header", True) \
+.format("csv") \
+.mode("overwrite") \
+.option("path","/user/itv028185/lendingclubproject/raw/loan_defaulters_data_csv") \
+.save() -
+
+=> create "loan_defaulters_df" by reading the file from "/user/itv028185/lendingclubproject/raw/loan_defaulters_data_csv" and verify the data.
+
+
+
+Lending Club Project: Data Cleaning Session 1
+=============================================
+cleaning of data is really important and most of Data Engineers time will be spent here for reliable data)
+
+cleaning (handling NULL values, changing data types, bringing data to a form from which we can infer something) & processing (aggregations and joins)
+
+1) cleaning of customers data
+=============================
+
+1. create a dataframe with proper datatypes instead of inferring the schema.
+
+2. Rename few columns
+annual_inc --> annual_income
+addr_state --> address_state
+zip_cod --> address_zipcode
+country --> address_country
+tot_hi_cred_lim --> total_high_credit_limit
+annual_inc_joint --> join_annual_income
+
+3. create a new column as Ingestion Date (current datetime)
+
+4. remove complete duplicate rows
+
+5. remove the rows where annual_income is null
+
+6. convert emp_length to integer
+
+7. we need to replace all the nulls in emp_length column with average of emp_length column
+
+8. clean the address_state (it should be 2 characters only), replace all others with NA
+
+write the cleaned customers data in the cleaned folder in HDFS.
+
+we need to read the data from path "/public/trendytech/lendingclubproject/raw/customers_data_csv" and create customers_raw_df
+
+1. customers_schema = 'member_id string, emp_title string, emp_length string, home_ownership string, annual_inc float, zip_code string, add_state string, grade string, sub_grade string, verification_status string, tot_hi_cred_lim float, application_type string, annual_inc_joint float, verification_status_joint string'
+
+create a dataframe using the above schema
+
+2. withColumnaRenamed("annual_inc", "annual_income") \
+.withColumnaRenamed("addr_state", "address_state") \  . remaining columns
+
+3. from pyspark.sql.functions import current_timestamp
+
+customers_df_ingested = customers_df_renamed.withColumn("ingest_date", current_timestamp())
+
+4. customers_distinct = customers_df_ingested.distinct()
+
+customers_distinct.count() --> find the count
+
+5.
+customers_distinct.createOrReplaceTempView("customers")
+
+customers_income_filtered = spark.sql("select * from customers where annual_income IS NOT NULL")
+
+customers_income_filtered.createOrReplaceTempView("customers")
+
+6. from pyspark.sql.functions import regexp_replace, col
+
+customers_emp_length_cleaned = customers_income_filtered.withColumn("emp_length",regexp_replace(col("emp_length"),"(\D)",""))
+
+customers_emp_length_casted = customers_emp_length_cleaned.withColumn("emp_length",customers_emp_length_cleaned.emp_length.cast('int'))
+
+7. customers_emp_length_cleaned.filter("emp_length is null").count() --> to find null values count
+
+customers_emp_length_cleaned.createOrReplaceTempView("customers")
+
+avg_emp_length = spark.sql("select floor(avg(emp_length)) as avg_emp_length from customers").collect()
+
+print(avg_emp_length) ==> [Row(avg_emp_length=6)]
+
+because it is a 2D array
+
+avg_emp_duration = avg_emp_length[0][0] 
+
+print(avg_emp_duration) ==> 6
+
+customers_emplength_replaced = customers_emp_length_cleaned.na.fill(avg_emp_duration, subset=['emp_length']) 
+
+customers_emplength_replaced.filter("emp_length is null").count() ==> 0
+
+8)
+from pyspark.sql.functions import when, col, length
+customers_cleaned_df = customers_emplength_replaced.withColumn("address_state", when(length(col("address_state")) > 2, "NA").otherwise(col("address_state")))
+
+customers_df.select("address_state").distinct() --> to verify 
+
+9) Now writing this cleaned data to cleaned folder in HDFS in parquet format and also in csv.
+
+customers_cleaned_df.write \
+.mode("overwrite") \
+.option("path","/public/trendytech/lendingclubproject/cleaned/customers_parquet") \
+.save() 
+
+200 part files got created because we have 200 shuffle partitions.
+
+
+Lending Club Project: Data Cleaning Session 2
+=============================================
+
+2) cleaning of loans data
+=========================
+
+1) loans_schema = 'loand_id string, member_id string, loan_amount float, funded_amount float, loan_term_months string, interest_rate float, monthly_installment float, issue_date string, loan_status string, loan_purpose string, loan_title string'
+
+create a dataframe using the above schema
+
+2) Add new column "Ingested Date"
+
+3) Remove the rows when "loan_amount, funded_amount, loan_term_months, interest_rate, monthly_installment, issue_date, loan_status, loan_purpose, loan_title" is NULL
+
+4) convert loan_term_months from string to integer and also convert it from months to year and rename column as loan_term_yesrs.
+
+5) convert loan_purpose apart from these ["debt_consolidation", "credit_card", "other", "major_purchase", "medical", "small_business", "car", "vacation", "moving", "house", "renewable_energy", "educational"] into "other"
+
+6) We need to write the cleaned dataframe to cleaned folder in HDFS in parquet format and also in csv.
+
+loans_cleaned_df.write \
+.mode("overwrite") \
+.option("path","/public/trendytech/lendingclubproject/cleaned/loans_parquet") \
+.save()
+
+
+
+Lending Club Project: Data Cleaning Session 3
+=============================================
+
+3) cleaning of loan repayments data
+===================================
+
+1) loans_repayment_schema = 'loan_id string, total_principal_received float, total_interest_received float, total_late_fee_received float, total_payment_received float, last_payment_data string, next_payment_date string'
+
+create a dataframe using the above schema
+
+2) Add new column "Ingested Date"
+
+3) Remove the rows when "total_principal_received", "total_interest_received", "total_late_fee_received", "total_payment_received" columns value is NULL
+
+4) Remove the rows when "total_principal_received", "total_interest_received", "total_late_fee_received", "total_payment_received" columns value is 0.0
+
+5) Add the values in the columns "total_principal_received", "total_interest_received", "total_late_fee_received" and enter that value in "total_payment_received" if value is 0.0
+
+6) Replace "last_repayment_date" and "next_payment_date" from 0.0 to NULL
+
+7) We need to write the cleaned dataframe to cleaned folder in HDFS in parquet format and also in csv.
+
+loans_repayment_cleaned_df.write \
+.mode("overwrite") \
+.option("path","/public/trendytech/lendingclubproject/cleaned/loans_repayments_parquet") \
+.save()
+
+loans_repayment_cleaned_df.write \
+.option("header", True) \
+.format("csv") \
+.mode("overwrite") \
+.option("path","/public/trendytech/lendingclubproject/cleaned/loans_repayments_csv") \
+.save()
+
+
+
+Lending Club Project: Data Cleaning Session 4
+=============================================
+
+4) cleaning of loan defaulters data
+===================================
+
+1) loans_defaulters_schema = 'member_id string, delinq_2yrs float, delinq_amount float, pub_rec float, pub_rec_bankruptcies float, inq_last_6mnths float, mnths_since_last_delinq float, mnths_since_last_record float'
+
+create a dataframe using the above schema with this all the wrongly entered values in delinq_2yrs will become NULL
+
+2)
+convert the delinq_2yrs from float to int and convert all the nulls to 0
+
+3) 
+we want find the details like member_id, delinq_2yrs, delinq_amount, mnths_since_last_delinq for those whose 'deling_2yrs or mnths_since_last_delinq' > 0 and capture inside a dataframe (loans_def_delinq_df) as we are dealing with loan defaulters
+
+4)
+convert the pub_rec, pub_rec_bankruptcies, inq_last_6mnths from float to int and convert all the nulls to 0
+
+we will also want to get the details like member_id, pub_rec, pub_rec_bankruptcies, inq_last_6mnths and capture it inside a dataframe (loans_def_detail_rec_enq_df)
+
+5)
+We need to write the dataframes 3 and 4 to cleaned folder in HDFS in parquet format and also in csv.
+
+
+
+Milestone 1 : Apache Spark Project Part 2
+=========================================
+
+Understanding Loan Score Calculation Logic
+==========================================
+
+Currently we have cleaned folders in datalake
+
+1) customers
+2) loans
+3) loan repayments
+4) loan defaulters delinquent
+5) loan defaulters public record, bankruptcies, public enquiries
+
+Loan Score
+==========
+
+Basically this is just like credit score, better the score then better the chances of getting loan.
+
+We calculate the loan score based on 3 things
+
+-> payment history (loan repayments)
+-> financial health (customers)
+-> defaulters history (delinq, public records, bankruptcies, enquiries)
+
+
+Processing - Permanent Table Creation on Cleaned Data
+=====================================================
+
+Till now we have loaded the data of 5 dataframes into cleaned folder.
+
+Requirement-1
+=============
+
+Few teams have to analyse the cleaned data. So we need to create permanent tables on top of the cleaned data i.e. they can have tabular view to query the data. We will create 5 tables for 5 cleaned folders.
+
+Table = Data + Metadata (Structure)
+
+There are 2 kinds of tables:-
+Managed Table  - We have complete control. We can store the data in a particular location as per our requirement. When we drop the table both data and metadata is lost.
+
+External Table - We just create a structure on top the data stored in a particular location. So when we drop the table only metadata is lost and data will be intact.	
+
+In our case, we will be going to create the External tables.
+
+Warehouse - The place where data is kept. 
+
+Metastore - The place where metadata is stored.
+
+config("spark.sql.warehouse.dir", "/user/itv028185/warehouse/") ==> This indicates that if we create a Managed table our data will be stored in this location "/user/itv028185/warehouse/"
+
+enableHiveSupport() ==> This is useful, when we try to create a permanent table then Hive will handle the metadata. Spark cannot hold permanent metastore where we have permanent table. (Spark takes the help of Hive to store the metadata using Hive Metastore in a permanent way and gives tabular view)
+
+Lets create a customers_df dataframe by reading the cleaned customers file in parquet format.
+create a database (it will be stored in Hive Metastore)
+create a table (create external table db.table_name(....) stored as parquet location "....")
+query the table (spark.sql("select * from db.table_name")) --> permanent table even if we come out of session, table will be available.
+Open the terminal, enter "hive", Run "Show Databases" --> to view the databases or Run "use db_name" and show tables --> u can see customers table.
+Lets create the tables for remaining cleaned data. (Hive Tables - As Hive stores the metadata)
+
+
+Access Patterns - Quick Access(Old Data) & Slow Access(New Data)
+================================================================
+
+Requirement-2
+=============
+One team want to have consolidated view of these 5 datasets in a single view.
+- Need to have up to date data
+
+We need to join the 5 tables and create a to view. Tables will get updated for every 24 hours. So this query will show all the latest data except the current 24 hours.
+
+Requirement-3
+=============
+Another team wants to have really quick access to this view data. As view takes time to show the results.
+
+In this case we are going to create a table. As they want to have quicker access of data. 
+
+Which means we need to have pre-calculated data. For this we have a job which runs on weekly basis. This job will run the view and load/insert the results into the table. 
+
+With this table users can access the data quickly but they can view only older data (7 days before).
+
+This table is a Managed table and data will be stores in "/user/itv028185/warehouse/" and 200 part files will get created as we are performing join operation which will create 200 shuffle partitions.
+
+Quick access with little older data (max 7 days old)
+Slow access with almost up to date data (max 1 day old)
+
+
+Criteria for Loan Score Calculation
+===================================
+For now we have met 3 requirement criteria's.
+
+If Loan Score is high, high chances of loan getting approved.
+
+We calculate Loan Score based on the below 3 criteria's.
+
+loan repayment - 20% - (last_payment, total_payment_received)
+loan defaulters - 45% - (delinq_2yrs, pub_rec, pub_rec_bankruptcies, inq_last_6mnths)
+financial health - 35% - (home_ownership, loan_status, funded_amount, grade_pts)
+
+we have already created 5 tables
+
+customers - home_ownership, grade, total_high_credit_limit
+
+loans - monthly_installment, loan_status, funded_amount
+
+loans_repayments  -  last_payment (to be compared with monthly_installment), total_payment_received
+
+loans_defaulters_delinq - delinq_2yrs
+
+loans_defaulters_detail_rec_enq - pub_rec, pub_rec_bankruptcies, inq_last_6mnth
+
+
+PRIMARY KEY
+-----------
+customers - member_id
+loans_defaulters_delinq - member_id
+loans_defaulters_detail_rec_enq - member_id
+
+delinq - How many times a person payed the amount late (i.e. by taking more than extra 30 days) in last 2 yrs
+
+home_owenership - OWN, MORTGAGE, RENT
+
+funded_amnt & total_high_credit_limit - 10000 & 400000 (if u take <50% of it better just like credit limit)
+
+
+Identifying the Bad Data
+========================
+
+Basically out of 5 tables that we have created 3 tables customers, loans_defaulters_delinq, loans_defaulters_detail_rec_enq have bad data i.e. it should not contain more than 1 member_id right.
+
+To find whether they have bad data or not. Run the below sql query,
+
+#saprk.sql("select member_id, count(*) as total from db_name.customers group by member_id order by total desc")
+
+and we found a single member_id has multiple rows because of different total_high_credit_limit this we need to check with customers or upstream team as we need to create "Loan Score"
+
+***** All those member_id's should be kept in a bad file and we have to give it to the team for further checking *****
+
+Now we will create the dataframe's for all 3 tables to get the member_id's 
+
+--> bad_customer_df = spark.sql("select member_id from db_name.customers group by member_id having count(*) > 1") 
+--> bad_loans_defaulters_delinq_df  = " " " " " " " " 	
+--> bad_loans_defaulters_detail_rec_enq = " " " " " " " " 	
+
+Bad Records
+-----------
+customers - 3157 (member_id) 
+loans_defaulters_delinq - 173
+loans_defaulters_detail_rec_enq - 3189
+
+Now let us write the bad records (member_id) details on to the disk and create each file for folder for each table
+#bad_customer_df.repartition(1).write\
+.format("csv") \
+.option("header", "True") \
+.mode("overwrite") \
+.option("path","/public/trendytech/lendingclubproject/bad/bad_customers_data") \
+.save()
+
+Now let us create a consolidated file which has all the unique member_id's from the above 3 files...
+
+bad_customer_df - 3157
+bad_loans_defaulters_delinq_df - 173
+bad_loans_defaulters_detail_rec_enq_df - 3189
+
+Let us perform the "UNION" and then "DISTINCT" operations to get the non-repeating unique member_id's and load the data in a single file on disk.
+
+1)
+bad_data_df = bad_customer_df.select("member_id") \
+.union(bad_loans_defaulters_delinq_df.select("member_id")) \
+.union(bad_loans_defaulters_detail_rec_enq_df.select("member_id")) \
+
+2)  
+final_bad_data_df = bad_data_df.distinct() 
+
+final_bad_data_df.count() ==> 3189
+
+3) 
+final_bad_data_df.repartition(1).write() \
+.format("csv") \
+.option("header", "True") \
+.mode("overwrite") \
+.option("path","/public/trendytech/lendingclubproject/bad/customers_final_bad_data") \
+.save()
+
+
+Segregating the Identified Bad Data from the Normal Data
+========================================================
+
+Till now we have found the bad data and we need to remove that data from actual data.
+
+created a temporary table for the above dataframe "final_bad_data_df"
+
+ #final_bad_data_df.createOrReplaceTempView("customer_bad_data")
+
+1) customers_cleaned_df = spark.sql(""" select * from itv028185_lending_club.customers where member_id NOT IN (select member_id from customer_bad_data""")
+
+Write the data from the dataframe "customers_cleaned_df" to disk
+ 
+2) customers_cleaned_df.write \
+.format("parquet") \
+.mode("overwrite") \
+.option("path","/public/trendytech/lendingclubproject/cleaned_new/customers_cleaned_parquet") \
+.save()
+
+Repeat above 1 and 2 for loan_defaulters_delinq and loan_defaulters_detail_rec_enq_df
+
+After this we need to create External tables on top of the above newly created 3 files and verify there is no duplicate member_id in all 3 external tables.
+
+
+
+Processing and Storing the Final Loan Score
+===========================================
+
+How to process and calculate loan score?
+---------------------------------------
+
+Tables required to calculate loan score that we are created as below
+
+customer_new
+loans
+loans_repayment
+loans_defaulters_delinq_new
+loans_defaulters_detail_rec_enq_new
